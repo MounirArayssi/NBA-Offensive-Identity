@@ -1,0 +1,51 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments -------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Tooling caches -------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Credentials / local config -------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials*.json
+.claude/settings.local.json
+
+# --- Generated data (reproducible from the collection pipeline) -----------
+# Raw API responses, interim tables and processed outputs are regenerated
+# locally; see README "Reproducing the data". Folder placeholders are kept.
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# data/reference/ is tracked: small, hand-maintained lookup files.
+
+# --- Logs -----------------------------------------------------------------
+logs/
+*.log
+
+# --- OS / editor ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

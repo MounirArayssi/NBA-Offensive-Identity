@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offensive-identity"
+version = "0.1.0"
+description = "Are NBA teams becoming more alike? The evolution of offensive identity in the modern NBA."
+readme = "README.md"
+requires-python = ">=3.11"
+# Lower bounds only; exact tested versions are pinned in requirements.txt.
+dependencies = [
+    "nba_api>=1.10",
+    "requests>=2.31",
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "pyarrow>=16",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "jupyter>=1.0",
+]
+# statsmodels is added only once an analysis step needs it.
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
