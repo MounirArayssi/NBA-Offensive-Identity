@@ -2,13 +2,15 @@
 
 Main specification: the revised break-free framework (S5) on fixed scales. "absolute" compares
 raw tendencies; "relative" compares each team's gap from its own season's league average.
+
+Usage: closest(panel(TRACK)) lists the closest pairs; robustness() re-ranks chosen pairs under
+other specifications; profile() lines two team-seasons up feature by feature. Used for chart 16.
 """
 import numpy as np
 import pandas as pd
 
-from src.figures import TRACK, TRACK_BASE
 from src.framework import cross_pairs
-from src.specs import HC, ORIGINAL, ORIGINAL_NO_BREAK, REVISED, REVISED_NO_BREAK as S5
+from src.specs import HC, ORIGINAL, ORIGINAL_NO_BREAK, REVISED, REVISED_NO_BREAK as S5, TRACK_BASE
 
 KEY = ["season_a", "team_a", "season_b", "team_b"]
 

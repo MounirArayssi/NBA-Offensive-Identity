@@ -2,6 +2,8 @@
 
 Results go to data/processed/quality_<season>.csv and are summarised in
 docs/data_quality.md. Nothing is dropped or fixed here: checks only report.
+
+Run automatically by src.build.
 """
 
 from pathlib import Path

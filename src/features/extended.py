@@ -6,6 +6,8 @@ extended(season)  2013-14 onward (tracking era): shot creation, ball movement,
 
 Made-shot measures (assisted shares) and outcome-influenced ones (free-throw rate,
 offensive rebound %) are returned for sensitivity checks only.
+
+Usage: panel(["2023-24", "2024-25"]) returns the full tracking-era feature table.
 """
 
 import pandas as pd

@@ -5,12 +5,14 @@ Content follows src/analysis.CORE (original three layers), src/specs.REVISED / R
 
 Layer colours (checked with the dataviz palette validator on #F5F2E9, all pairs: CVD dE >= 13.3,
 normal-vision dE >= 20.9, contrast >= 3:1). Each original layer and its revised dimensions share a hue.
+
+Drawn by `python -m src.viz`.
 """
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from src.viz.charts.court import tint
-from src.viz.style import (BG, compact, CONTEXT, FAINT, GRID, HEAD, header, INK, INK2, INK3, LABEL_PT, line, NOTE_PT,
+from src.viz.style import (BG, compact, FAINT, GRID, HEAD, header, INK, INK2, INK3, LABEL_PT, line, NOTE_PT,
                            SMALL_PT, text, TEXT, TEXT_ITAL, TEXT_SEMI, W)
 
 WHERE, HOW, WHO = "#B8741A", "#3A6FB0", "#8E2F5C"

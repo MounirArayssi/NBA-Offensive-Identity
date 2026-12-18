@@ -8,6 +8,9 @@
   differences, so layers with more features are not weighted more heavily.
 - League diversity in a season = mean distance over all team pairs (435).
   Composite = mean of the three layer distances.
+
+Usage: diversity(load_features()) gives league diversity by season and layer; distinctiveness()
+and uniqueness() give each team's distance to all teams and to its 3 nearest.
 """
 
 from itertools import combinations

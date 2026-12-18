@@ -1,8 +1,11 @@
-"""05-08: the tracking-era five-dimension framework (2013-14 on) and the robustness appendix."""
+"""05-08: the tracking-era five-dimension framework (2013-14 on) and the robustness appendix.
+
+Drawn by `python -m src.viz`.
+"""
 import numpy as np
 from scipy.stats import gaussian_kde
 
-from src.viz.style import (ACCENT, axes, BG, BURGUNDY, compact, CONTEXT, FAINT, GRID, header, INK, INK2, INK3,
+from src.viz.style import (axes, BG, BURGUNDY, compact, CONTEXT, FAINT, GRID, header, INK, INK2, INK3,
                            legend, line, NBA_SYNERGY, NOTE_PT, RAMP, read, season_ticks, SMALL_PT, text, TEXT,
                            TEXT_SEMI, ticks, TINT, TRACKING, W, year)
 
@@ -13,8 +16,6 @@ WHAT = {"Shot selection": "Where: rim, paint, midrange, three, corner share",
         "Tempo": "Pace, transition frequency",
         "Responsibility": "Who: shot and ball concentration vs minutes",
         "composite": "Average of the five dimensions"}
-BREAK_NOTE = ("Tracking-based ball-movement stats change abruptly in 2024–25 (provider and definitions changed; cause "
-              "undocumented), so ball movement stops at 2023–24 and the later composite uses the four dimensions unaffected by it.")
 
 
 def c05(w=W):
@@ -40,7 +41,7 @@ def c05(w=W):
         for i, dim in enumerate(order):
             v = d.change_pct[dim]
             yi = i + (0.25 if dim == "composite" else 0)
-            color = ACCENT["primary"] if dim == "Shot creation" else (INK if dim == "composite" else RAMP[2])
+            color = BURGUNDY if dim == "Shot creation" else (INK if dim == "composite" else RAMP[2])
             ax.barh(yi, v, height=0.5, color=color, lw=0, zorder=2)
             yy = y - h + h * (len(order) - 0.4 - yi) / (len(order) + 0.2)
             name = "All five combined" if dim == "composite" else dim

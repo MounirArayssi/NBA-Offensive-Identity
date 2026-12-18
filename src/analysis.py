@@ -3,6 +3,8 @@
 The unit is the team: every number here describes how far apart the 30 teams of
 one season are. Values stay on their original scale (no within-season
 standardising), so a league-wide shift leaves the spread unchanged.
+
+Usage: f = load_features(); spread(f, ["three_point_rate"]) gives each season's mean, SD and IQR.
 """
 
 from pathlib import Path

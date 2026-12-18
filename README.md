@@ -2,108 +2,147 @@
 
 **Investigating the evolution of offensive identity in the modern NBA.**
 
-> **Status: analysis complete, chart drafts in `figures/`, article not written.** All layers are built for 2013-14 to 2025-26 (390 team-seasons; 2015-26 is the baseline), with shot-selection history from 2000-01.
-> Every build is validated (`docs/data_quality.md`). Analysis plan: `docs/research_design.md`.
-> **Results: `docs/findings.md`.**
+![Measuring offensive identity](figures/17_measuring_offensive_identity.png)
 
----
+## Article
+
+📖 **[Read the article](ADD-ARTICLE-LINK-HERE)**
 
 ## Background
 
-After the Golden State Warriors' 2014–15 and 2015–16 seasons, the NBA shifted
-sharply toward three-point shooting. People often say teams are losing their
-offensive identities and all playing the same way.
+After the Golden State Warriors' 2014-15 and 2015-16 seasons, the NBA shifted sharply toward
+three-point shooting, and it is often said that teams have lost their offensive identities and all
+play the same way.
 
-But a change in **league-wide tendencies** does not by itself mean less
-**diversity between teams**. If every team raised its three-point attempt rate
-by 10 percentage points, the league would look different, but the gaps between
-teams would be exactly the same. This project measures that difference.
+But a change in **league-wide tendencies** is not the same as less **diversity between teams**. If
+every team raised its three-point rate by 10 percentage points, the league would look different, but
+the gaps between teams would be unchanged. This project measures the second thing: how far apart
+NBA offenses are from each other, season by season.
 
-## Central research question
+> **Research question:** have NBA teams become more similar in where they shoot, how they create
+> shots, and who controls their offenses?
 
-> Have NBA teams become more similar in **where they shoot**, **how they create
-> shots**, and **who controls their offenses**?
+The project measures **style only**. Shooting percentages, offensive rating and win percentage never
+enter the similarity measure; they are joined afterwards to ask whether style and results are related.
 
-Primary questions:
+## Key findings
 
-1. How have NBA offensive tendencies evolved since 2015–16?
-2. Has between-team offensive variation increased, decreased or stayed stable?
-3. Are teams converging in shot selection?
-4. Are teams converging in how they create shots?
-5. Are offensive responsibilities becoming more similarly distributed?
-6. Has the three-point revolution contributed to broader offensive
-   homogenization?
+1. **The three-point shift is a league shift, not convergence.** The league's three-point rate went
+   from 17% (2000-01) to 42% (2024-25), but the gap between teams stayed about 4 percentage points.
+2. **Teams did get more alike**, by about 11-20% from 2015-18 to 2021-24 in every specification
+   tested, and shot selection has been converging since around 2008, before the Warriors era.
+3. **2023-24 was the most homogeneous season since at least 2000-01.** 2024-26 partly rebounded,
+   but stays below every pre-2015 era.
+4. **Convergence is broad:** the typical pair of teams moved closer, not just the outliers.
+5. **Tempo and ball movement converged most** (about −22% and −25%); **half-court shot creation
+   least** (about −7%). That is where teams still differ most.
+6. **Style and results are largely separate.** Unique offenses are not reliably better, and
+   near-identical offenses can finish 10+ points apart in offensive rating.
+7. **The league took the Warriors' and Rockets' three-point volume, not their identities.**
 
-The analysis is exploratory. It does **not** assume convergence has happened.
+Full results, tables and evidence ratings: [`docs/findings.md`](docs/findings.md).
 
-## Scope
+![Historical shot-selection diversity](figures/03_historical_shot_diversity.png)
 
-| Item | Value |
-|---|---|
-| Seasons | 2015–16 to 2025–26 (11 seasons) |
-| Competition | NBA regular season only |
-| Primary unit | Team-season (30 teams × 11 seasons = 330) |
-| Secondary unit | Player-team-season |
-| Tracking-era extension | 2013–14 and 2014–15 |
-| Historical context | Shot location, corner share and pace from 2000–01 |
+## Measuring offensive identity
 
-Out of scope for now: playoffs, defense, predictive modeling, causal inference.
+The study started with three questions and, after feature validation, measures five dimensions:
 
-## The three-layer offensive identity framework
-
-The framework describes **style** (how a team creates and shares out scoring
-chances), not **effectiveness**. Shooting percentages, offensive/net rating,
-points per possession and win percentage are stored separately and never feed
-the similarity measure.
-
-| Layer | Question | Example candidate features |
+| Original layer | Dimension | Features |
 |---|---|---|
-| 1. Shot selection | Where do teams shoot? | Shot mix: 3PA/FGA, restricted-area, non-RA paint and midrange rates |
-| 2. Shot creation | How do teams create shots? | Catch-and-shoot share of 3PA, drives and paint touches per 100, play-type mix |
-| 3. Offensive organization | Who controls the offense? | Passes per 100, seconds per touch, concentration (HHI) of player FGA, 3PA and possession time |
+| Where do teams shoot? | Shot selection | Three-point, rim, paint and midrange rates; corner share of threes |
+| How do teams create shots? | Shot creation | Catch-and-shoot share of threes, drives, half-court play-type mix |
+| | Tempo | Pace, transition frequency |
+| Who controls the offense? | Ball movement | Passes per 100, seconds per touch |
+| | Responsibility | Concentration of shots, threes and ball time, relative to minutes |
 
-All features are **candidates** until they pass validation and exploratory
-analysis. Definitions and core/support roles are in `docs/data_dictionary.md`.
+- **Distance between two teams:** each feature is divided by one fixed scale shared by every season
+  (no season is standardised on its own, so narrowing gaps show up); distances are averaged within
+  each dimension, then across dimensions.
+- **League diversity:** the mean distance over all 435 pairs of teams in a season.
+- **Tracking change in 2024-25:** NBA.com's tracking stats change definition that season, so the
+  features it affects are compared through 2023-24 only. A break-free version runs to 2025-26.
+- **History:** before 2013-14 only shot location, corner share and pace exist, so the 2000-26
+  comparison uses shot selection alone.
 
-## Data sources
+Method details: [`docs/research_design.md`](docs/research_design.md). Every feature's definition and
+source: [`docs/data_dictionary.md`](docs/data_dictionary.md).
 
-Official NBA Stats data, accessed through
-[`nba_api`](https://github.com/swar/nba_api). Candidate endpoints include
-`LeagueDashTeamStats`, `LeagueDashTeamShotLocations`, `LeagueDashPtStats`,
-`LeagueDashTeamPtShot`, `LeagueDashPlayerStats`, `LeagueDashPlayerPtShot` and
-`SynergyPlayTypes`. Whether each one works, and what it returns by season,
-is recorded in `docs/data_availability.md`.
+## Scope and data
+
+| | |
+|---|---|
+| Seasons | 2013-14 to 2025-26 for the full framework (390 team-seasons); 2000-01 to 2025-26 for shot selection |
+| Games | Regular season only |
+| Unit | Team-season; player-team stints for concentration (traded players count for each team) |
+| Source | Official NBA Stats data via [`nba_api`](https://github.com/swar/nba_api): team and player stats, shot locations, player tracking and Synergy play types |
+
+What is available by season: [`docs/data_availability.md`](docs/data_availability.md). Validation
+results for every build: [`docs/data_quality.md`](docs/data_quality.md).
+
+## Charts
+
+All charts are in [`figures/`](figures/). Charts marked 📱 also have a phone layout (`_mobile.png`).
+
+| # | Chart | Shows |
+|---|---|---|
+| 01 📱 | [Three-point rate vs convergence](figures/01_three_point_vs_convergence.png) | League 3PA rate vs the spread between teams, 2000-26 |
+| 02 | [Every team's three-point rate](figures/02_every_team_three_point_rate.png) | All teams moved up together |
+| 03 📱 | [Historical shot diversity](figures/03_historical_shot_diversity.png) | Shot-selection diversity index, 2000-26 |
+| 04 | [Shot-selection spread](figures/04_shot_selection_spread.png) | Gaps between teams by shot zone, absolute and relative |
+| 04b 📱 | [Shot zones on the court](figures/04b_shot_selection_court.png) | The same finding on a half-court |
+| 05 📱 | [Decline by dimension](figures/05_decline_by_dimension.png) | Change in diversity for each of the five dimensions |
+| 06 | [Five dimensions over time](figures/06_five_dimensions_over_time.png) | Each dimension's diversity, 2013-26 |
+| 07 | [Pair distances](figures/07_pair_distances.png) | The whole distribution of team-pair distances by period |
+| 08 | [Methodology robustness](figures/08_appendix_methodology.png) | The result under every specification and variant |
+| 09 | [Distinctiveness over time](figures/09_distinctiveness_over_time.png) | The most extreme offenses of each season |
+| 10 | [Warriors vs Rockets](figures/10_warriors_vs_rockets.png) | 2015-16 Golden State and 2018-19 Houston vs their leagues |
+| 11 | [League vs the outliers](figures/11_league_vs_outliers.png) | Which of their traits the league adopted |
+| 11b 📱 | [League distance to the outliers](figures/11b_league_distance_to_outliers.png) | The average offense's distance from both teams over time |
+| 12 | [Distinctive vs unique](figures/12_distinctive_vs_unique.png) | Distance to all teams vs to the nearest few |
+| 13 | [Uniqueness vs results](figures/13_uniqueness_vs_results.png) | Unique style and offensive rating |
+| 14 | [Similar style, different results](figures/14_similar_style_different_results.png) | 2023-24 Indiana and its two closest matches |
+| 15 | [The rebound](figures/15_rebound.png) | Where diversity returned in 2024-26 |
+| 16 📱 | [Closest pair](figures/16_closest_pair.png) | 2013-14 Atlanta and 2016-17 Sacramento |
+| 17 📱 | [Measuring offensive identity](figures/17_measuring_offensive_identity.png) | The framework, from three layers to five dimensions |
 
 ## Repository layout
 
 ```
 src/
-├── collect.py          # dataset definitions + cached NBA Stats requests (CLI)
-├── load.py             # raw JSON -> DataFrame
-├── build.py            # merge the three layers into one row per team (CLI)
-├── validate.py         # checks run on every build
-├── analysis.py         # spread across teams by season
-├── similarity.py       # team-to-team distances by layer, league diversity
-├── framework.py        # distances for any feature specification (weights, compositional and relative distances)
-├── specs.py            # original and revised five-layer specifications
-├── figures.py          # publication chart drafts and their exported data (CLI)
-└── features/
-    ├── shot_selection.py   # Layer 1: where teams shoot
-    ├── shot_creation.py    # Layer 2: how teams create shots
-    ├── organization.py     # Layer 3: who controls the offense
-    └── extended.py         # historical features, candidate features, revised-framework panel
-data/raw/<season>/      # untouched API responses (not in Git)
-data/processed/         # feature tables (not in Git)
-notebooks/              # 00 three-point context, 01 feature spread, 02 layer similarity, 03 team results, 04 follow-ups,
-                        # 05 historical diversity, 06 feature validation, 07 framework sensitivity, 08 case studies
-figures/                # chart drafts (PNG), appendix/, and data/ with every chart's values
-docs/                   # data availability and notes
+├── collect.py            # download and cache NBA Stats responses (command line)
+├── load.py               # cached responses -> DataFrames
+├── build.py              # one row per team-season, plus validation (command line)
+├── validate.py           # data checks run on every build
+├── features/             # feature calculations: shot selection, shot creation, organization, extended
+├── analysis.py           # spread between teams by season
+├── similarity.py         # team-to-team distances, league diversity, distinctiveness, uniqueness
+├── framework.py          # distances for any feature specification
+├── specs.py              # the original and revised frameworks, season windows
+├── pairs.py              # closest pairs of team-seasons across seasons
+└── viz/                  # charts: data export, house style, one module per chart group
+notebooks/                # the analysis, in order (00-08)
+tests/                    # unit tests on synthetic data
+docs/                     # research design, findings, data dictionary, availability, quality
+figures/                  # the charts (PNG)
+assets/fonts/             # Barlow fonts used by the charts (SIL Open Font License)
 ```
 
-## Environment setup (Windows PowerShell)
+| Notebook | Topic |
+|---|---|
+| 00 | Three-point context, 2000-26 |
+| 01 | Spread between teams, feature by feature |
+| 02 | League diversity by layer |
+| 03 | Team results: distinctive offenses and franchise change |
+| 04 | Follow-ups: the rebound, outliers, uniqueness, the Warriors and Rockets |
+| 05 | Historical diversity, 2000-26 |
+| 06 | Feature validation |
+| 07 | Framework sensitivity |
+| 08 | Case studies |
 
-The project uses a local virtual environment in `.venv/`. It was developed
-and tested on Python 3.14.3; `pyproject.toml` requires Python 3.11 or later.
+## Reproducing the results
+
+Developed on Windows (PowerShell) with Python 3.14; Python 3.11 or later is required.
 
 ```powershell
 python -m venv .venv
@@ -113,87 +152,59 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project in editable mode with its development tools (pytest,
-Jupyter). The version ranges come from `pyproject.toml`:
-
 ```powershell
 python -m pip install -e ".[dev]"
 ```
 
-To reproduce the exact tested environment, install the pinned versions first:
+For the exact tested versions, run `python -m pip install -r requirements.txt` first, then
+`python -m pip install -e . --no-deps`.
+
+**1. Collect the data** (cached in `data/raw/`; reruns reuse the cache):
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m src.collect --season 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26
 ```
 
 ```powershell
-python -m pip install -e . --no-deps
+python -m src.collect --season 2000-01 2001-02 2002-03 2003-04 2004-05 2005-06 2006-07 2007-08 2008-09 2009-10 2010-11 2011-12 2012-13 --dataset team_traditional team_advanced team_scoring shot_locations
 ```
 
-Key tested versions: nba_api 1.12.0, pandas 3.1.2, numpy 2.5.5, pyarrow 26.0.1,
-scipy 1.18.1, scikit-learn 1.10.0, pytest 9.2.0.
-
-> The project folder sits inside OneDrive. If syncing `.venv/` causes slowness
-> or file-lock errors, exclude it from OneDrive sync.
-
-## Data collection and processing
-
-Collect raw data (about 80 requests per season; cached files are reused):
+The revised framework also needs the shot-clock and dribble splits:
 
 ```powershell
-python -m src.collect --season 2016-17
+python -m src.collect --season 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26 --dataset ptshot_clock_24_22 ptshot_clock_22_18 ptshot_clock_18_15 ptshot_clock_15_7 ptshot_clock_7_4 ptshot_clock_4_0 ptshot_dribbles_0
 ```
 
-Re-request one dataset, ignoring the cache:
+The feature-validation notebook (06) also uses pre/post All-Star splits for a few seasons.
+`python -m src.collect --help` lists every dataset name, and `--refresh` re-requests one.
+
+**2. Build the feature tables** (`data/processed/`; also rewrites `docs/data_quality.md`):
 
 ```powershell
-python -m src.collect --season 2016-17 --dataset shot_locations --refresh
+python -m src.build --season 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26
 ```
 
-Build the feature table (`data/processed/offensive_features_<season>.parquet` and `.csv`).
-Each build also runs the validation checks and rewrites `docs/data_quality.md`:
-
-```powershell
-python -m src.build --season 2016-17
-```
-
-The extended analysis also uses datasets outside the default set (shot-clock and dribble splits, pre/post All-Star splits, history from 2000-01). Collect them by name, for example:
-
-```powershell
-python -m src.collect --season 2013-14 2014-15
-python -m src.collect --season 2000-01 --dataset team_traditional team_advanced team_scoring shot_locations
-python -m src.collect --season 2021-22 --dataset ptshot_clock_24_22 ptshot_dribbles_0 pre_all_star/team_traditional
-python -m src.build --season 2013-14 2014-15
-```
-
-`python -m src.collect --help` lists every dataset name.
-
-Each raw file stores the endpoint, parameters and retrieval time alongside the
-untouched response. Raw data is not committed; the commands above recreate it.
-
-## Charts
-
-Publication graphics (15 candidates, house style: Barlow fonts in `assets/fonts`; burgundy + muted blue accents, palette and layout in `src/viz/style.py`). Each chart is saved as a 300 dpi PNG, an SVG with outlined text, and a CSV of the plotted numbers; the preview gallery with takeaways is `outputs/figures/README.md`:
+**3. Draw the charts** (`figures/`; `--draw` redraws from saved chart data without recomputing):
 
 ```powershell
 python -m src.viz
 ```
 
-`python -m src.viz --draw` redraws from the saved CSVs. The earlier plain drafts (`python -m src.figures`, `figures/`) are kept; `src/viz/data.py` reads three of their CSVs.
-
-## Testing
-
-Unit tests use small synthetic data and make no API calls:
+**4. Run the tests** (synthetic data, no API calls):
 
 ```powershell
 python -m pytest
 ```
 
-## Known limitations
+Raw data, processed tables, SVGs and chart-data CSVs are not committed; the steps above recreate them.
 
-- Tracking misses 1-2 games for some teams; per-100 tracking rates use possessions from tracked games only.
-- A few shots per team (under 1.5% of 3PA) have no shot zone; they are kept as `unclassified_fga`.
-- Synergy tags only the final action of a possession and counts about 11% more possessions than NBA.com.
-- NBA.com tracking changes definitions in 2024-25 (drives, touches, time of possession); affected features are compared through 2023-24 only.
-- Before 2013-14 only shot location, corner share, pace and box tendencies exist; no tracking or play types.
-- Details per season: `docs/data_quality.md` and `docs/data_availability.md`.
+## Limitations
+
+- **Tracking definitions change in 2024-25**, so affected features (drives, passes, touches, ball time)
+  are compared through 2023-24 only.
+- **Before 2013-14** only shot location, corner share and pace exist: no tracking or play types.
+- **Synergy tags only the final action of a possession**, so a pick-and-roll that ends in a kick-out
+  three counts as a spot-up.
+- **Small samples:** with 30 teams, single seasons and single teams can move results; multi-season
+  trends matter more than any one year.
+- **Descriptive only:** the data shows that teams converged, not why.

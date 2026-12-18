@@ -1,4 +1,7 @@
-"""09-12: distinctive and unique offenses (tracking-era framework, break-free version)."""
+"""09-12: distinctive and unique offenses (tracking-era framework, break-free version).
+
+Drawn by `python -m src.viz`.
+"""
 import numpy as np
 
 from src.viz.style import (axes, BG, BLUE, BURGUNDY, compact, CONTEXT, FAINT, header, INK, INK2, INK3, legend, line,

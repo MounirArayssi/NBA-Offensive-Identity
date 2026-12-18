@@ -1,7 +1,10 @@
-"""01-04: the historical shot-location measure, 2000-01 to 2025-26."""
+"""01-04: the historical shot-location measure, 2000-01 to 2025-26.
+
+Drawn by `python -m src.viz`.
+"""
 import numpy as np
 
-from src.viz.style import (ACCENT, axes, BG, BLUE, BURGUNDY, compact, CONTEXT, FAINT, GRID, header, INK, INK2, INK3,
+from src.viz.style import (axes, BG, BLUE, BURGUNDY, compact, CONTEXT, FAINT, GRID, header, INK, INK2, INK3,
                            LABEL_PT, legend, line, NBA, NOTE_PT, read, ref, season, season_ticks, SMALL_PT, text,
                            TEXT, TEXT_MED, TEXT_SEMI, ticks, W, year)
 
@@ -19,8 +22,8 @@ def c01(w=W):
                    "League three-point attempt rate and the spread between teams, 2000–01 to 2025–26.")
         left, right, ph = m + 0.42, 0.5 if not narrow else 0.35, 1.85 if not narrow else 1.6
         for i, (col, lim, step, color, title, fmt) in enumerate([
-            ("league_3pa_rate_pct", 50, 10, ACCENT["primary"], "League average, share of shots from three", "{:.0f}%"),
-            ("team_sd_pp", 6, 2, ACCENT["secondary"], "Spread between teams, SD in percentage points", "{:.1f}")]):
+            ("league_3pa_rate_pct", 50, 10, BURGUNDY, "League average, share of shots from three", "{:.0f}%"),
+            ("team_sd_pp", 6, 2, BLUE, "Spread between teams, SD in percentage points", "{:.1f}")]):
             y -= 0.16
             text(fig, m, y, title, LABEL_PT, TEXT_SEMI, INK, va="top")
             y -= 0.28
@@ -101,7 +104,7 @@ def c03(w=W):
                    "Average distance between teams' shot profiles (2000–15 average = 100; lower = more alike).")
         y -= 0.2
         x0 = m + 0.35
-        legend(fig, x0, y, [("dot", CONTEXT, "Single season"), ("line", ACCENT["primary"], "Three-season average")])
+        legend(fig, x0, y, [("dot", CONTEXT, "Single season"), ("line", BURGUNDY, "Three-season average")])
         ph = 3.3 if not narrow else 2.8
         y -= 0.22
         ax = axes(fig, x0, y - ph, fig.W - x0 - (0.95 if not narrow else 0.3), ph)
@@ -110,7 +113,7 @@ def c03(w=W):
         ax.text(2016.5, 114, "Warriors era", ha="center", va="top", size=NOTE_PT, color=INK3, fontproperties=TEXT)
         ref(ax, 100, label=None if narrow else "2000–15\naverage", linespacing=1.15)
         ax.scatter(x, d["index"], s=18, color=CONTEXT, lw=0, zorder=3)
-        ax.plot(x, d.rolling3, color=ACCENT["primary"], lw=2.2, zorder=4, solid_capstyle="round")
+        ax.plot(x, d.rolling3, color=BURGUNDY, lw=2.2, zorder=4, solid_capstyle="round")
         ax.set_yticks(range(60, 111, 10))
         season_ticks(ax, TICK_YEARS, short=narrow)
         ticks(ax)

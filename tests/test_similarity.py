@@ -1,4 +1,7 @@
-"""Similarity tests on SYNTHETIC teams (made-up numbers, no API calls)."""
+"""Similarity tests on SYNTHETIC teams (made-up numbers, no API calls).
+
+Run: python -m pytest
+"""
 
 import numpy as np
 import pandas as pd

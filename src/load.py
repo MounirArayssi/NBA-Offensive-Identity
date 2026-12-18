@@ -1,4 +1,7 @@
-"""Read cached raw responses as DataFrames with snake_case columns."""
+"""Read cached raw responses as DataFrames with snake_case columns.
+
+Usage: load("2016-17", "team_advanced") returns one cached dataset (run src.collect first).
+"""
 
 import json
 import re

@@ -1,4 +1,7 @@
-"""Unit tests on small SYNTHETIC data (made-up numbers, no API calls)."""
+"""Unit tests on small SYNTHETIC data (made-up numbers, no API calls).
+
+Run: python -m pytest
+"""
 
 import json
 

@@ -15,11 +15,8 @@ dependencies = [
     "pandas>=2.2",
     "numpy>=2.0",
     "scipy>=1.13",
-    "scikit-learn>=1.5",
     "matplotlib>=3.9",
-    "seaborn>=0.13",
     "pyarrow>=16",
-    "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -27,7 +24,6 @@ dev = [
     "pytest>=8.0",
     "jupyter>=1.0",
 ]
-# statsmodels is added only once an analysis step needs it.
 
 [tool.setuptools.packages.find]
 include = ["src*"]

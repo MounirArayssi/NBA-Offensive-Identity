@@ -1,4 +1,7 @@
-"""Tests for the revised-framework features and specifications (synthetic data, no API calls)."""
+"""Tests for the revised-framework features and specifications (synthetic data, no API calls).
+
+Run: python -m pytest
+"""
 
 import pandas as pd
 import pytest

@@ -6,6 +6,8 @@ Notes:
 - Backcourt heaves count as official 3PA but are left out of the
   corner / above-the-break split.
 - `poss` is NBA.com's estimated possessions.
+
+Called by src.build.
 """
 
 import pandas as pd

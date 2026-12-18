@@ -10,6 +10,8 @@ Notes:
   kept as support columns, as shares of all 11 types. Synergy counts ~11% more
   possessions than NBA.com POSS, so it is a different base.
 - Assisted shares count made shots only: support columns, not core style.
+
+Called by src.build.
 """
 
 import pandas as pd

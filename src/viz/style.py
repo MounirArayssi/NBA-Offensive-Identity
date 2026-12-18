@@ -13,6 +13,9 @@ Burgundy, blue and ochre pass together on every pair (CVD dE >= 15, normal-visio
 Green is used only beside neutrals: it is too close to burgundy for red-green colour blindness.
 Shapes back up hue (filled dot vs open ring). Convergence and divergence are never coloured as
 good or bad.
+
+Usage: chart modules import the fonts, colours and layout helpers from here; save(fig, stem) writes
+figures/<stem>.png and .svg and returns any overlapping or clipped text.
 """
 import textwrap
 from pathlib import Path
@@ -27,8 +30,8 @@ from matplotlib.transforms import Bbox  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "assets" / "fonts"
-OUT = ROOT / "outputs" / "figures"
-DRAFTS, FINAL, DATA = OUT / "drafts", OUT / "final", OUT / "data"
+OUT = ROOT / "figures"                                 # <stem>.png (tracked), .svg (local only)
+DATA = OUT / "data"                                    # <stem>.csv: the numbers each chart plots (local only)
 
 
 def _font(name):
@@ -50,23 +53,9 @@ BURGUNDY, BLUE, OCHRE, GREEN = "#8A2C40", "#336FAE", "#A26A1E", "#136D44"
 TINT = "#e8d5d1"                                         # burgundy at ~15% on the background
 TEAM = {"GSW": BLUE, "HOU": BURGUNDY, "IND": GREEN, "MIA": OCHRE}
 
-# Candidate accent pairs under review (primary, secondary). All pass the validator on #F5F2E9:
-# lightness band, chroma floor, CVD dE >= 14, normal-vision dE >= 19, contrast >= 4:1.
-PALETTES = {
-    "petrol_brick": ("#0F6A70", "#B5452B"),        # first drafts (petrol chroma just under the floor)
-    "aubergine_bronze": ("#6E3A73", "#A26A1E"),
-    "forest_slate": ("#136D44", "#4D72B5"),
-    "burgundy_blue": ("#8A2C40", "#336FAE"),          # chosen
-}
-ACCENT = {"primary": BURGUNDY, "secondary": BLUE}   # mutable, so charts pick up use()
-
-
-def use(palette: str):
-    """Switch the primary / secondary accents for charts that read ACCENT."""
-    ACCENT["primary"], ACCENT["secondary"] = PALETTES[palette]
 NAME = {"GSW": "Golden State", "HOU": "Houston", "IND": "Indiana", "MIA": "Miami", "WAS": "Washington",
         "SAS": "San Antonio", "MEM": "Memphis", "OKC": "Oklahoma City", "PHI": "Philadelphia", "ORL": "Orlando",
-        "MIL": "Milwaukee", "SAC": "Sacramento", "LAL": "LA Lakers", "BKN": "Brooklyn", "NYK": "New York", "POR": "Portland", "CHA": "Charlotte", "UTA": "Utah", "CHI": "Chicago", "DAL": "Dallas", "BOS": "Boston", "ATL": "Atlanta", "UTA": "Utah"}
+        "MIL": "Milwaukee", "SAC": "Sacramento", "LAL": "LA Lakers", "BKN": "Brooklyn", "NYK": "New York", "POR": "Portland", "CHA": "Charlotte", "UTA": "Utah", "CHI": "Chicago", "DAL": "Dallas", "BOS": "Boston", "ATL": "Atlanta"}
 
 TITLE_PT, SUB_PT, LABEL_PT, SMALL_PT, NOTE_PT = 18, 10.5, 9.5, 8.5, 7.5
 W, W_MOBILE = 7.2, 4.8
@@ -91,12 +80,6 @@ def year(s: str) -> int:
 
 def season_ticks(ax, years, short=False):
     ax.set_xticks(years, [f"{y % 100:02d}–{(y + 1) % 100:02d}" if short else f"{y}–{(y + 1) % 100:02d}" for y in years])
-
-
-def kicker(fig, y, s):
-    """Small uppercase coverage line (which measure, which seasons). Returns the y below it."""
-    text(fig, fig.margin, y, s, 7.5, TEXT_SEMI, INK3, va="top")
-    return y - 0.22
 
 
 def ref(ax, v, axis="y", label=None, **kw):
@@ -239,12 +222,12 @@ def check(fig):
 
 
 def save(fig, stem):
-    """drafts/<stem>.png (300 dpi) and .svg (text as outlines). Returns layout issues."""
-    (DRAFTS / stem).parent.mkdir(parents=True, exist_ok=True)
+    """figures/<stem>.png (300 dpi) and .svg (text as outlines). Returns layout issues."""
+    OUT.mkdir(parents=True, exist_ok=True)
     issues = check(fig)
-    fig.savefig(DRAFTS / f"{stem}.png", dpi=300, facecolor=BG)
+    fig.savefig(OUT / f"{stem}.png", dpi=300, facecolor=BG)
     with plt.rc_context({"svg.fonttype": "path", "svg.hashsalt": stem}):
-        fig.savefig(DRAFTS / f"{stem}.svg", facecolor=BG, metadata={"Date": None})
+        fig.savefig(OUT / f"{stem}.svg", facecolor=BG, metadata={"Date": None})
     plt.close(fig)
     return issues
 

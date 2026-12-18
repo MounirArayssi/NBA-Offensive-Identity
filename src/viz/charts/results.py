@@ -1,8 +1,11 @@
-"""13-15: style and results, and the 2024-26 rebound (tracking-era framework, break-free version)."""
+"""13-15: style and results, and the 2024-26 rebound (tracking-era framework, break-free version).
+
+Drawn by `python -m src.viz`.
+"""
 from src.viz.style import (axes, BG, BLUE, BURGUNDY, compact, CONTEXT, FAINT, GREEN, GRID, header, INK, INK2, INK3, line,
                            legend, NAME, NBA_SYNERGY, NOTE_PT, OCHRE, read, season, SMALL_PT, text, TEXT, TEXT_MED,
                            TEXT_SEMI, ticks, W, wrap)
-from src.viz.charts.teams import FRAMEWORK, _label
+from src.viz.charts.teams import _label
 
 
 def c13(w=W):

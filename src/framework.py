@@ -13,6 +13,9 @@ reference seasons, its mean squared within-season pair distance is 2 (what one
 feature scaled by its pooled within-season SD gives). Items are therefore equally
 weighted inside a layer. Layer distance = RMS over its items; composite = mean of
 the layers. With plain features this reproduces src.similarity exactly.
+
+Usage: diversity(pair_table(panel_df, REVISED)) gives league diversity by season and dimension;
+cross_pairs() compares team-seasons across seasons.
 """
 
 from itertools import combinations

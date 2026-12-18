@@ -5,6 +5,8 @@ for each team separately). HHI = sum of squared player shares: 1 means a single
 player has everything, and 1/n means it is spread evenly over n players
 (1/HHI = "effective number of players"). No minutes threshold is applied.
 Top-1 / top-3 shares are support columns that are easier to read than HHI.
+
+Called by src.build.
 """
 
 import pandas as pd

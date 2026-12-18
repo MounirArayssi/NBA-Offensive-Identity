@@ -327,7 +327,7 @@ Evidence classes: **Strong** (robust to every specification tested), **Moderate*
 | 7 | Uniqueness vs relative ORtg | Scatter of 390 team-seasons, Golden State and Houston highlighted, ρ and interval |
 | 8 | Same style, different results | 2023-24 Indiana vs Washington and San Antonio: layer distances and four factors |
 
-Drafts are in `figures/` (index: `figures/README.md`). Chart 5 above is `appendix/figA1_robustness.png`; charts 1-4 and 6-8 are `fig1`-`fig7` in order.
+This was the initial plan. The final charts are the PNGs in `figures/` (`01`-`17`), listed in the README; the numbers behind each one are rebuilt by `python -m src.viz`.
 
 **Main article vs methodology appendix**
 

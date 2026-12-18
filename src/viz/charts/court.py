@@ -4,11 +4,13 @@ Court in feet, basket at (0, 0), baseline at y = -5.25, NBA dimensions: 50 ft wi
 restricted area 4 ft, three-point line 22 ft in the corners and 23.75 ft on the arc, corners below
 the break (14 ft from the baseline). Zone fills show the change in the league's share of shots;
 the panel shows whether the gaps between teams narrowed, in points and relative to the average.
+
+Drawn by `python -m src.viz`.
 """
 import numpy as np
 from matplotlib.patches import Arc, Circle, Polygon, Rectangle
 
-from src.viz.style import (axes, BG, BLUE, BURGUNDY, compact, CONTEXT, GRID, header, INK, INK2, INK3, LABEL_PT, legend,
+from src.viz.style import (axes, BG, BLUE, BURGUNDY, compact, CONTEXT, header, INK, INK2, INK3, LABEL_PT, legend,
                            NBA, NOTE_PT, read, SMALL_PT, text, TEXT, TEXT_SEMI, ticks, W)
 
 BASE, ARC_R, CORNER_X = -5.25, 23.75, 22.0
