@@ -246,7 +246,6 @@ def c11b(w=W):
     """League-average profile's distance from two fixed reference offenses (same data as the top of 11)."""
     d = read("11_league_distance_to_outliers")
     d["x"] = d.season.map(year)
-    narrow = w < 5
     teams = [("2015-16 GSW", "Golden State", "Warriors' season", BLUE, 2015), ("2018-19 HOU", "Houston", "Rockets' season", BURGUNDY, 2018)]
 
     def draw(fig):
@@ -257,8 +256,7 @@ def c11b(w=W):
         y -= 0.2
         text(fig, m, y, "Style distance (lower = league closer to that team)", NOTE_PT + 0.5, TEXT, INK3, va="top")
         y -= 0.3
-        lab = 1.0 if narrow else 1.35
-        ph = 2.3 if narrow else 2.6
+        lab, ph = 1.35, 2.6
         left = m + 0.32
         ax = axes(fig, left, y - ph, fig.W - left - m - lab, ph)
         ax.set(xlim=(2014.6, 2025.4), ylim=(1.7, 2.95))
@@ -277,7 +275,7 @@ def c11b(w=W):
                         size=NOTE_PT, color=INK2, fontproperties=TEXT, linespacing=1.15,
                         arrowprops=dict(arrowstyle="-", color=INK3, lw=0.7, shrinkA=0, shrinkB=6) if hou else None)
             ax.text(2025.55, v1, f"{name} {season(key[:7])}\nfrom {v0:.2f} to {v1:.2f}", va="center", ha="left",
-                    size=SMALL_PT if not narrow else NOTE_PT, color=INK, fontproperties=TEXT_SEMI, linespacing=1.25)
+                    size=SMALL_PT, color=INK, fontproperties=TEXT_SEMI, linespacing=1.25)
         return y - ph - 0.3
 
     note = ("League average = mean team profile each season, on fixed scales. Original framework without the tracking "

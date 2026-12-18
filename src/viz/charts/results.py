@@ -219,7 +219,6 @@ def c16(w=W):
     # four half-court play types with the largest gaps from the 2013-26 average (rule, not hand-picked)
     hc = d[d.feature.str.startswith("hc_")].assign(g=lambda t: (t.a_z.abs() + t.b_z.abs()) / 2).nlargest(4, "g").feature
     d = d[~d.feature.str.startswith("hc_") | d.feature.isin(hc)]
-    narrow = w < 5
 
     def fmt(f, v):
         unit = LABEL16[f][1]
@@ -240,17 +239,10 @@ def c16(w=W):
         for s, t, c, kind in teams:
             items.append((kind, c, _label(t, s)))
         x = legend(fig, m, y, items, size=SMALL_PT)
-        if not narrow:
-            line(fig, [x, x], [y - 0.07, y + 0.07], INK3, 1.2)
-            text(fig, x + 0.06, y, "their season's league average", SMALL_PT, TEXT, INK2, va="center")
-            y -= 0.3
-        else:
-            y -= 0.22
-            line(fig, [m + 0.06, m + 0.06], [y - 0.07, y + 0.07], INK3, 1.2)
-            text(fig, m + 0.18, y, "each team's league average that season", SMALL_PT, TEXT, INK2, va="center")
-            y -= 0.3
-        lab = 1.55 if narrow else 1.95
-        vals = 0.75 if narrow else 0.95
+        line(fig, [x, x], [y - 0.07, y + 0.07], INK3, 1.2)
+        text(fig, x + 0.06, y, "their season's league average", SMALL_PT, TEXT, INK2, va="center")
+        y -= 0.3
+        lab, vals = 1.95, 0.95
         x0, pw = m + lab, fig.W - 2 * m - lab - vals
         row = 0.215
         text(fig, x0 + pw / 2, y, "Gap from the 2013–26 average (SD)", NOTE_PT, TEXT, INK3, va="top", ha="center")

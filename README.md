@@ -82,29 +82,29 @@ results for every build: [`docs/data_quality.md`](docs/data_quality.md).
 
 ## Charts
 
-All charts are in [`figures/`](figures/). Charts marked 📱 also have a phone layout (`_mobile.png`).
+All charts are in [`figures/`](figures/).
 
 | # | Chart | Shows |
 |---|---|---|
-| 01 📱 | [Three-point rate vs convergence](figures/01_three_point_vs_convergence.png) | League 3PA rate vs the spread between teams, 2000-26 |
+| 01 | [Three-point rate vs convergence](figures/01_three_point_vs_convergence.png) | League 3PA rate vs the spread between teams, 2000-26 |
 | 02 | [Every team's three-point rate](figures/02_every_team_three_point_rate.png) | All teams moved up together |
-| 03 📱 | [Historical shot diversity](figures/03_historical_shot_diversity.png) | Shot-selection diversity index, 2000-26 |
+| 03 | [Historical shot diversity](figures/03_historical_shot_diversity.png) | Shot-selection diversity index, 2000-26 |
 | 04 | [Shot-selection spread](figures/04_shot_selection_spread.png) | Gaps between teams by shot zone, absolute and relative |
-| 04b 📱 | [Shot zones on the court](figures/04b_shot_selection_court.png) | The same finding on a half-court |
-| 05 📱 | [Decline by dimension](figures/05_decline_by_dimension.png) | Change in diversity for each of the five dimensions |
+| 04b | [Shot zones on the court](figures/04b_shot_selection_court.png) | The same finding on a half-court |
+| 05 | [Decline by dimension](figures/05_decline_by_dimension.png) | Change in diversity for each of the five dimensions |
 | 06 | [Five dimensions over time](figures/06_five_dimensions_over_time.png) | Each dimension's diversity, 2013-26 |
 | 07 | [Pair distances](figures/07_pair_distances.png) | The whole distribution of team-pair distances by period |
 | 08 | [Methodology robustness](figures/08_appendix_methodology.png) | The result under every specification and variant |
 | 09 | [Distinctiveness over time](figures/09_distinctiveness_over_time.png) | The most extreme offenses of each season |
 | 10 | [Warriors vs Rockets](figures/10_warriors_vs_rockets.png) | 2015-16 Golden State and 2018-19 Houston vs their leagues |
 | 11 | [League vs the outliers](figures/11_league_vs_outliers.png) | Which of their traits the league adopted |
-| 11b 📱 | [League distance to the outliers](figures/11b_league_distance_to_outliers.png) | The average offense's distance from both teams over time |
+| 11b | [League distance to the outliers](figures/11b_league_distance_to_outliers.png) | The average offense's distance from both teams over time |
 | 12 | [Distinctive vs unique](figures/12_distinctive_vs_unique.png) | Distance to all teams vs to the nearest few |
 | 13 | [Uniqueness vs results](figures/13_uniqueness_vs_results.png) | Unique style and offensive rating |
 | 14 | [Similar style, different results](figures/14_similar_style_different_results.png) | 2023-24 Indiana and its two closest matches |
 | 15 | [The rebound](figures/15_rebound.png) | Where diversity returned in 2024-26 |
-| 16 📱 | [Closest pair](figures/16_closest_pair.png) | 2013-14 Atlanta and 2016-17 Sacramento |
-| 17 📱 | [Measuring offensive identity](figures/17_measuring_offensive_identity.png) | The framework, from three layers to five dimensions |
+| 16 | [Closest pair](figures/16_closest_pair.png) | 2013-14 Atlanta and 2016-17 Sacramento |
+| 17 | [Measuring offensive identity](figures/17_measuring_offensive_identity.png) | The framework, from three layers to five dimensions |
 
 ## Repository layout
 
@@ -208,3 +208,25 @@ Raw data, processed tables, SVGs and chart-data CSVs are not committed; the step
 - **Small samples:** with 30 teams, single seasons and single teams can move results; multi-season
   trends matter more than any one year.
 - **Descriptive only:** the data shows that teams converged, not why.
+
+## Data sources
+
+All data comes from publicly available sources and **does not belong to me**:
+
+- **[NBA.com Stats](https://www.nba.com/stats):** team and player statistics, shot locations, player
+  tracking and play types, owned by the NBA and its data partners.
+- **Synergy Sports:** play-type data, as published on NBA.com.
+- **Player tracking providers:** SportVU (STATS LLC), Second Spectrum and Sony's Hawk-Eye, whose
+  tracking statistics are published on NBA.com.
+- **[`nba_api`](https://github.com/swar/nba_api):** the open-source Python client used to access
+  NBA.com Stats.
+
+The data is used for non-commercial research and educational purposes only. Raw data is not
+redistributed in this repository; the commands above download it from the original source. This
+project is independent and is not affiliated with or endorsed by the NBA or any data provider.
+
+Fonts: [Barlow](https://github.com/jpt/barlow) by The Barlow Project Authors, under the SIL Open Font License.
+
+## Author
+
+**Mounir Arayssi** · [Substack](https://mounirarayssi.substack.com)

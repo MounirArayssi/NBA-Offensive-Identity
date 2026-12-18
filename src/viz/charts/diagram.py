@@ -58,8 +58,6 @@ def card(fig, x, y, w, name, color, metrics, h):
 
 
 def c17(w=W):
-    narrow = w < 5
-
     def draw(fig):
         m, cw_all = fig.margin, fig.W - 2 * fig.margin
         y = header(fig, "Measuring Offensive Identity",
@@ -69,16 +67,13 @@ def c17(w=W):
         # 1 original framework
         y = stage(fig, y, "Original framework")
         gap = 0.12
-        if narrow:
-            spans = [(m + i * (cw_all + gap) / 3, (cw_all - 2 * gap) / 3) for i in range(3)]
-        else:
-            cw = (cw_all - 4 * gap) / 5
-            col = [m + i * (cw + gap) for i in range(5)]
-            spans = [(col[0], cw), (col[1], 2 * cw + gap), (col[3], 2 * cw + gap)]
+        cw = (cw_all - 4 * gap) / 5
+        col = [m + i * (cw + gap) for i in range(5)]
+        spans = [(col[0], cw), (col[1], 2 * cw + gap), (col[3], 2 * cw + gap)]
         bh = 0.62
         for (x, wd), (name, q, c) in zip(spans, LAYERS):
             box(fig, x, y, wd, bh, tint(c, 0.22))
-            text(fig, x + wd / 2, y - 0.1, name, 17 if not narrow else 15, HEAD, INK, va="top", ha="center")
+            text(fig, x + wd / 2, y - 0.1, name, 17, HEAD, INK, va="top", ha="center")
             text(fig, x + wd / 2, y - bh + 0.1, q, NOTE_PT + 0.5, TEXT, INK2, va="bottom", ha="center")
         mids = [x + wd / 2 for x, wd in spans]
         y -= bh
@@ -86,10 +81,10 @@ def c17(w=W):
         # 2 feature validation band
         y -= 0.22
         top_band = y
-        bandh = 0.78 if not narrow else 1.02
+        bandh = 0.78
         box(fig, m, y, cw_all, bandh, FAINT)
         text(fig, m + 0.12, y - 0.1, "FEATURE VALIDATION", 7.5, TEXT_SEMI, INK3, va="top")
-        chips_per_row = 4 if not narrow else 2
+        chips_per_row = 4
         chw = (cw_all - 0.24 - (chips_per_row - 1) * 0.1) / chips_per_row
         for k, c in enumerate(CHECKS):
             r, q = divmod(k, chips_per_row)
@@ -103,43 +98,26 @@ def c17(w=W):
         # 3 revised framework
         y -= 0.42
         ch = 1.02
-        if not narrow:
-            for i, (name, c, mets) in enumerate(DIMS):
-                card(fig, col[i], y, cw, name, c, mets, ch)
-            # parent -> children connectors through the band
-            for parent, kids in ((0, [0]), (1, [1, 2]), (2, [3, 4])):
-                xm, c = mids[parent], LAYERS[parent][2]
-                xs = [col[k] + cw / 2 for k in kids]
-                line(fig, [xm, xm], [y + 0.42, y + 0.27], c, 1.6)
-                if len(xs) > 1:
-                    line(fig, [xs[0], xs[-1]], [y + 0.27, y + 0.27], c, 1.6)
-                for xk in xs:
-                    arrow(fig, (xk, y + 0.27), (xk, y + 0.01), c, 1.6)
-            for i, note in CHANGES.items():
-                text(fig, col[i] + cw / 2 + 0.06, y + 0.14, note, NOTE_PT, TEXT_ITAL, INK3, va="center")
-            y -= ch
-        else:
-            half = (cw_all - gap) / 2
-            rows = [[0], [1, 2], [3, 4]]
-            for r, kids in enumerate(rows):
-                c = LAYERS[r][2]
-                arrow(fig, (mids[r], y + 0.42), (mids[r], y + 0.01), c, 1.6) if r == 0 else None
-                for j, k in enumerate(kids):
-                    name, cc, mets = DIMS[k]
-                    wd = cw_all if len(kids) == 1 else half
-                    card(fig, m + j * (half + gap), y, wd, name, cc, mets, ch)
-                y -= ch + 0.12
-            y += 0.12
+        for i, (name, c, mets) in enumerate(DIMS):
+            card(fig, col[i], y, cw, name, c, mets, ch)
+        # parent -> children connectors through the band
+        for parent, kids in ((0, [0]), (1, [1, 2]), (2, [3, 4])):
+            xm, c = mids[parent], LAYERS[parent][2]
+            xs = [col[k] + cw / 2 for k in kids]
+            line(fig, [xm, xm], [y + 0.42, y + 0.27], c, 1.6)
+            if len(xs) > 1:
+                line(fig, [xs[0], xs[-1]], [y + 0.27, y + 0.27], c, 1.6)
+            for xk in xs:
+                arrow(fig, (xk, y + 0.27), (xk, y + 0.01), c, 1.6)
+        for i, note in CHANGES.items():
+            text(fig, col[i] + cw / 2 + 0.06, y + 0.14, note, NOTE_PT, TEXT_ITAL, INK3, va="center")
+        y -= ch
         y -= 0.16
         text(fig, m, y, "REVISED FRAMEWORK", 7.5, TEXT_SEMI, INK3, va="center")
-        x1 = m + (1.35 if not narrow else 0)
-        if narrow:
-            y -= 0.22
+        x1 = m + 1.35
         fig.add_artist(plt.Line2D([x1 + 0.04], [y], transform=fig.dpi_scale_trans, marker="o", ms=4, ls="", mfc=INK3, mec=INK3))
         text(fig, x1 + 0.12, y, "retained for 2013–26", NOTE_PT, TEXT, INK2, va="center")
         x2 = x1 + 1.3
-        if narrow:
-            x2, y = x1, y - 0.2
         fig.add_artist(plt.Line2D([x2 + 0.04], [y], transform=fig.dpi_scale_trans, marker="o", ms=4, ls="", mfc=BG, mec=INK3,
                                   mew=1.1))
         text(fig, x2 + 0.12, y, "excluded from comparisons spanning the 2024–25 tracking change", NOTE_PT, TEXT, INK2, va="center")
@@ -152,12 +130,8 @@ def c17(w=W):
         steps = [("Fixed scales", "one ruler for all seasons"), ("Distance", "on each dimension"),
                  ("Offensive style\ndistance", "Lower = more similar")]
         sh, aw = 0.7, 0.22
-        if not narrow:
-            sep = 1.4
-            sw = (cw_all - sep - 0.75 - 2 * aw) / 3
-        else:
-            sep = cw_all
-            sw = (cw_all - 2 * aw) / 3
+        sep = 1.4
+        sw = (cw_all - sep - 0.75 - 2 * aw) / 3
         for k, (a, b) in enumerate(steps):
             x = m + k * (sw + aw)
             box(fig, x, y, sw, sh, tint(INK3, 0.12) if k < 2 else tint(INK, 0.85), r=0.05)
@@ -167,19 +141,12 @@ def c17(w=W):
             if k < 2:
                 arrow(fig, (x + sw + 0.03, y - sh / 2), (x + sw + aw - 0.03, y - sh / 2), INK3, 1.2)
         end = m + 3 * sw + 2 * aw
-        if not narrow:
-            sx, sy = fig.W - m - sep, y
-        else:
-            sx, sy = m, y - sh - 0.35
+        sx, sy = fig.W - m - sep, y
         box(fig, sx, sy, sep, sh, BG, ec=INK3, ls=(0, (3, 2)), lw=0.9)
         text(fig, sx + sep / 2, sy - 0.12, "Judged separately", SMALL_PT + 0.5, TEXT_SEMI, INK, va="top", ha="center")
         text(fig, sx + sep / 2, sy - sh + 0.1, "offensive rating · win %", NOTE_PT, TEXT, INK2, va="bottom", ha="center")
-        if not narrow:
-            arrow(fig, (end + 0.05, y - sh / 2), (sx - 0.05, y - sh / 2), INK3, 1.0, ls=(0, (2, 2)))
-            text(fig, (end + sx) / 2, y - sh / 2 - 0.1, "afterwards", NOTE_PT, TEXT_ITAL, INK3, va="top", ha="center")
-            return y - sh - 0.15
-        arrow(fig, (m + 2.5 * sw + 2 * aw, y - sh - 0.02), (m + 2.5 * sw + 2 * aw, sy + 0.02), INK3, 1.0, ls=(0, (2, 2)))
-        text(fig, m + 2.5 * sw + 2 * aw + 0.08, y - sh - 0.17, "afterwards", NOTE_PT, TEXT_ITAL, INK3, va="center")
-        return sy - sh - 0.15
+        arrow(fig, (end + 0.05, y - sh / 2), (sx - 0.05, y - sh / 2), INK3, 1.0, ls=(0, (2, 2)))
+        text(fig, (end + sx) / 2, y - sh / 2 - 0.1, "afterwards", NOTE_PT, TEXT_ITAL, INK3, va="top", ha="center")
+        return y - sh - 0.15
 
     return compact(draw, "", "", w, gap=0.1)

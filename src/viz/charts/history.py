@@ -14,13 +14,12 @@ TICK_YEARS = [2000, 2005, 2010, 2015, 2020, 2025]
 def c01(w=W):
     d = read("01_three_point_vs_convergence")
     x = d.season.map(year)
-    narrow = w < 5
 
     def draw(fig):
         m = fig.margin
         y = header(fig, "More Threes, Same Gaps",
                    "League three-point attempt rate and the spread between teams, 2000–01 to 2025–26.")
-        left, right, ph = m + 0.42, 0.5 if not narrow else 0.35, 1.85 if not narrow else 1.6
+        left, right, ph = m + 0.42, 0.5, 1.85
         for i, (col, lim, step, color, title, fmt) in enumerate([
             ("league_3pa_rate_pct", 50, 10, BURGUNDY, "League average, share of shots from three", "{:.0f}%"),
             ("team_sd_pp", 6, 2, BLUE, "Spread between teams, SD in percentage points", "{:.1f}")]):
@@ -32,7 +31,7 @@ def c01(w=W):
             ax.plot(x, d[col], color=color, lw=2.2, zorder=3, solid_capstyle="round")
             ax.set(xlim=(1998.8, 2025.5), ylim=(0, lim))
             ax.set_yticks(range(0, lim + 1, step), [fmt.format(v) if i == 0 else f"{v}" for v in range(0, lim + 1, step)])
-            season_ticks(ax, TICK_YEARS, short=narrow)
+            season_ticks(ax, TICK_YEARS)
             ticks(ax)
             for k in sorted({0, int(d[col].idxmin()) if i else 0, len(d) - 1}):
                 v = d[col].iloc[k]
@@ -96,7 +95,6 @@ def c02(w=W):
 def c03(w=W):
     d = read("03_historical_shot_diversity")
     x = d.season.map(year)
-    narrow = w < 5
 
     def draw(fig):
         m = fig.margin
@@ -105,25 +103,25 @@ def c03(w=W):
         y -= 0.2
         x0 = m + 0.35
         legend(fig, x0, y, [("dot", CONTEXT, "Single season"), ("line", BURGUNDY, "Three-season average")])
-        ph = 3.3 if not narrow else 2.8
+        ph = 3.3
         y -= 0.22
-        ax = axes(fig, x0, y - ph, fig.W - x0 - (0.95 if not narrow else 0.3), ph)
+        ax = axes(fig, x0, y - ph, fig.W - x0 - 0.95, ph)
         ax.set(xlim=(1998.8, 2025.5), ylim=(55, 115))
         ax.axvspan(2014.5, 2018.5, color=FAINT, lw=0, zorder=0)
         ax.text(2016.5, 114, "Warriors era", ha="center", va="top", size=NOTE_PT, color=INK3, fontproperties=TEXT)
-        ref(ax, 100, label=None if narrow else "2000–15\naverage", linespacing=1.15)
+        ref(ax, 100, label="2000–15\naverage", linespacing=1.15)
         ax.scatter(x, d["index"], s=18, color=CONTEXT, lw=0, zorder=3)
         ax.plot(x, d.rolling3, color=BURGUNDY, lw=2.2, zorder=4, solid_capstyle="round")
         ax.set_yticks(range(60, 111, 10))
-        season_ticks(ax, TICK_YEARS, short=narrow)
+        season_ticks(ax, TICK_YEARS)
         ticks(ax)
         low = d.season.eq("2023-24")
         lv = d.loc[low, "index"].iloc[0]
         ax.annotate(f"2023–24: {lv:.0f}\nlowest of 26 seasons", (2023, lv), xytext=(-14, 0), textcoords="offset points",
                     ha="right", va="center", size=SMALL_PT, color=INK, fontproperties=TEXT_SEMI, linespacing=1.2)
         last = d["index"].iloc[-2:]
-        ax.annotate(f"2024–26:\n{last.iloc[0]:.0f} and {last.iloc[1]:.0f}", (2025, last.iloc[1]), xytext=(4 if narrow else 0, -12),
-                    textcoords="offset points", ha="right" if narrow else "center", va="top", size=SMALL_PT, color=INK2, fontproperties=TEXT_MED,
+        ax.annotate(f"2024–26:\n{last.iloc[0]:.0f} and {last.iloc[1]:.0f}", (2025, last.iloc[1]), xytext=(0, -12),
+                    textcoords="offset points", ha="center", va="top", size=SMALL_PT, color=INK2, fontproperties=TEXT_MED,
                     linespacing=1.2)
         early = d.rolling3[x.between(2001, 2008)].mean()
         ax.annotate(f"about {early:.0f}\nin the 2000s", (2004, d.rolling3[x == 2004].iloc[0]), xytext=(0, 14),

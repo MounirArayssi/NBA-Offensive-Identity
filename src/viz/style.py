@@ -58,7 +58,7 @@ NAME = {"GSW": "Golden State", "HOU": "Houston", "IND": "Indiana", "MIA": "Miami
         "MIL": "Milwaukee", "SAC": "Sacramento", "LAL": "LA Lakers", "BKN": "Brooklyn", "NYK": "New York", "POR": "Portland", "CHA": "Charlotte", "UTA": "Utah", "CHI": "Chicago", "DAL": "Dallas", "BOS": "Boston", "ATL": "Atlanta"}
 
 TITLE_PT, SUB_PT, LABEL_PT, SMALL_PT, NOTE_PT = 18, 10.5, 9.5, 8.5, 7.5
-W, W_MOBILE = 7.2, 4.8
+W = 7.2
 AUTHOR = "Mounir Arayssi"
 NBA = "Data: NBA.com Stats"
 NBA_SYNERGY = "Data: NBA.com Stats, Synergy, Second Spectrum, Hawk-Eye"
@@ -136,7 +136,7 @@ def wrap(s, width_in, pt):
 def header(fig, title, subtitle="", top=0.3):
     """Headline + wrapped subtitle; returns the y below them."""
     m = fig.margin
-    tp = TITLE_PT if fig.W >= 5 else 14
+    tp = TITLE_PT
     y = fig.H - top
     title = wrap(title, fig.W - 2 * m, tp * 0.82)
     text(fig, m, y, title, tp, HEAD, INK, va="top", linespacing=1.05)
@@ -151,14 +151,8 @@ def header(fig, title, subtitle="", top=0.3):
 def footer(fig, note="", src=NBA):
     m, w = fig.margin, fig.W
     y = 0.2
-    if w < 5:
-        if src:
-            text(fig, m, y, src, NOTE_PT, TEXT, INK3, va="bottom")
-            y += NOTE_PT * 1.5 / 72
-        text(fig, m, y, f"Chart: {AUTHOR}", NOTE_PT, TEXT_SEMI, INK2, va="bottom")
-    else:
-        text(fig, m, y, f"Chart: {AUTHOR}", NOTE_PT, TEXT_SEMI, INK2, va="bottom")
-        text(fig, w - m, y, src, NOTE_PT, TEXT, INK3, va="bottom", ha="right")
+    text(fig, m, y, f"Chart: {AUTHOR}", NOTE_PT, TEXT_SEMI, INK2, va="bottom")
+    text(fig, w - m, y, src, NOTE_PT, TEXT, INK3, va="bottom", ha="right")
     y += NOTE_PT * 1.6 / 72 + 0.06
     line(fig, [m, w - m], [y, y], GRID, 0.7)
     y += 0.1

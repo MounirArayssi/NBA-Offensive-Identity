@@ -77,7 +77,6 @@ def c04b(w=W):
     s = read("04_shot_selection_spread").set_index(["feature", "period"])
     change = z[LATE] - z[EARLY]
     fills = {f: tint(BLUE if d > 0 else BURGUNDY, 0.1 + 0.45 * abs(d) / change.abs().max()) for f, d in change.items()}
-    narrow = w < 5
 
     def draw(fig):
         m = fig.margin
@@ -92,7 +91,7 @@ def c04b(w=W):
         y -= 0.3
 
         # court: x -25..25 ft, y from the label strip under the baseline to half-court
-        cw = fig.W - 2 * m if narrow else 3.55
+        cw = 3.55
         ft = cw / 50
         y0 = -12.2
         ch = (TOP - y0) * ft
@@ -110,10 +109,7 @@ def c04b(w=W):
         bottom = y - ch
 
         # panel: gaps between teams, in points and relative to the league average
-        if narrow:
-            px, pw, py = m, fig.W - 2 * m, bottom - 0.15
-        else:
-            px, pw, py = m + cw + 0.4, fig.W - 2 * m - cw - 0.4, top_y + 0.02
+        px, pw, py = m + cw + 0.4, fig.W - 2 * m - cw - 0.4, top_y + 0.02
         text(fig, px, py, "Gaps between teams", LABEL_PT, TEXT_SEMI, INK, va="top")
         legend(fig, px, py - 0.3, [("ring", INK3, EARLY), ("dot", INK, LATE)], size=NOTE_PT + 0.5, gap=0.16)
         py -= 0.52

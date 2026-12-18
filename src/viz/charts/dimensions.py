@@ -21,13 +21,12 @@ WHAT = {"Shot selection": "Where: rim, paint, midrange, three, corner share",
 def c05(w=W):
     d = read("05_decline_by_dimension").set_index("dimension")
     order = d.drop("composite").sort_values("change_pct").index.tolist() + ["composite"]
-    narrow = w < 5
 
     def draw(fig):
         m = fig.margin
         y = header(fig, "Shot Creation Converged Least",
                    "Change in average distance between teams on each dimension, 2021–24 vs 2015–18.")
-        lab = 2.55 if not narrow else 1.6
+        lab = 2.55
         val = 0.55
         row = 0.44
         h = row * len(order) + 0.25
@@ -45,11 +44,8 @@ def c05(w=W):
             ax.barh(yi, v, height=0.5, color=color, lw=0, zorder=2)
             yy = y - h + h * (len(order) - 0.4 - yi) / (len(order) + 0.2)
             name = "All five combined" if dim == "composite" else dim
-            if not narrow:
-                text(fig, m, yy + 0.07, name, SMALL_PT + 0.5, TEXT_SEMI, INK, va="center")
-                text(fig, m, yy - 0.1, WHAT[dim], NOTE_PT, TEXT, INK3, va="center")
-            else:
-                text(fig, m, yy, name, SMALL_PT, TEXT_SEMI, INK, va="center")
+            text(fig, m, yy + 0.07, name, SMALL_PT + 0.5, TEXT_SEMI, INK, va="center")
+            text(fig, m, yy - 0.1, WHAT[dim], NOTE_PT, TEXT, INK3, va="center")
             text(fig, fig.W - m, yy, f"{v:+.0f}%".replace("-", "−"), SMALL_PT, TEXT_SEMI, INK, va="center", ha="right")
         line(fig, [m, fig.W - m], [y - h + h * 1.15 / (len(order) + 0.2)] * 2, GRID, 0.7)
         return y - h - 0.1
