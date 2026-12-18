@@ -107,3 +107,13 @@ def franchise_change(df: pd.DataFrame, layers: dict = CORE, how: str = "within")
         out[layer] = np.sqrt(((z[cols] - prev[cols]) ** 2).mean(axis=1, skipna=False))
     out["composite"] = out[list(layers)].mean(axis=1, skipna=False)
     return out.dropna(subset=["composite"]).reset_index(drop=True)
+
+
+def uniqueness(df: pd.DataFrame, layers: dict = CORE, k: int = 3, how: str = "within") -> pd.DataFrame:
+    """Each team's mean distance to its k nearest teams of the same season.
+    Unlike distinctiveness (distance to all teams), a team with one close twin
+    scores low here even if it is far from the rest of the league."""
+    pairs = pair_distances(df, layers, how)
+    both = pd.concat([pairs.rename(columns={"team_a": "team"}), pairs.rename(columns={"team_b": "team"})])
+    nearest = both.sort_values("composite").groupby(["season", "team"]).head(k)
+    return nearest.groupby(["season", "team"])[[*layers, "composite"]].mean().reset_index()

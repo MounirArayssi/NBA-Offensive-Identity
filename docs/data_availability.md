@@ -6,7 +6,8 @@ Status values: **verified** (requested and inspected), **verified with limitatio
 
 | Season | Team totals + shot zones | Team tracking | Synergy | Players | Status |
 |---|---|---|---|---|---|
-| 2000-01 to 2014-15 | verified (29 teams until 2003-04) | 2013-14, 2014-15 only (break check) | not used | not used | 3PT context only |
+| 2000-01 to 2012-13 | verified (29 teams until 2003-04), incl. Scoring (assisted shares) | none (tracking starts 2013-14) | team data from 2012-13 (none in 2004-05 to 2011-12) | not used | **historical context** (shot mix, corner share, pace, FT rate, OREB %) |
+| 2013-14, 2014-15 | verified | verified with limitations (6-8 teams short tracked games) | verified | verified | **built** (tracking-era extension, notebooks 06-08) |
 | 2015-16 to 2023-24 | verified | verified with limitations (0–17 teams short 1–3 tracked games) | verified | verified | **built** |
 | 2024-25, 2025-26 | verified | **definition break**: not comparable with earlier seasons (see below) | verified | verified | **built** |
 
@@ -67,7 +68,24 @@ League per-game team tracking counts:
 | Passes | 281 | 279 | 291 | 289 |
 | Catch-and-shoot 3PA | 24.3 | 24.8 | 26.1 | 26.5 |
 
-The one-season jumps in drives, paint touches and time of possession are a change in how NBA.com tracking counts these events, not a change in play. Shot zones, play types and catch-and-shoot 3PA continue smoothly. The tracking-based core features (drives, paint touches, passes, seconds per touch, possession-time HHI) are compared within 2015-16 to 2023-24 only. Between-team spread after the break is reported separately, never pooled with earlier seasons.
+The one-season jumps in drives, paint touches and time of possession are a change in how NBA.com tracking counts these events, not a change in play (verified below). Shot zones, play types and catch-and-shoot 3PA continue smoothly. The tracking-based core features (drives, paint touches, passes, seconds per touch, possession-time HHI) are compared within 2015-16 to 2023-24 only. Between-team spread after the break is reported separately, never pooled with earlier seasons.
+
+### Verification (notebook 06)
+
+- **Player level:** for players on the same team in consecutive seasons (≥ 1,000 minutes each, about 140 per pair), ball time per minute fell 21% (88% of players lower), post touches per minute rose 3.8× and paint touches 43% from 2023-24 to 2024-25. In every other pair from 2013-14 on, the median ratio stays within about 0.75-1.25. This confirms a measurement change.
+- **Cause not documented.** Sony's Hawk-Eye replaced Second Spectrum as the league's optical tracking provider from 2023-24 ([ESPN](https://www.espn.com/nba/story/_/id/35818363/nba-use-hawk-eye-tracking-system-follow-players-ball), [SVG](https://www.sportsvideo.org/2023/03/09/nba-taps-sonys-hawk-eye-for-data-tracking-beginning-with-2023-24-season)), but 2022-23 → 2023-24 shows no break. No NBA.com note on a 2024-25 definition change was found.
+- Also affected: catch-and-shoot share of all FGA, zero-dribble share, potential assists (+2 to +6% in 2024-25). Catch-and-shoot share of 3PA, shot zones, play types and box stats continue smoothly; their comparability across the break is assumed, not proven.
+
+## Extra datasets (extended analysis)
+
+| Dataset | Endpoint / parameters | Seasons collected |
+|---|---|---|
+| `ptshot_clock_<range>` (6) | `LeagueDashTeamPtShot` `shot_clock_range_nullable` = 24-22 … 4-0 Very Late | 2013-14 to 2025-26. Known clock covers 98.7-99.8% of FGA |
+| `ptshot_dribbles_0` | `LeagueDashTeamPtShot` `dribble_range_nullable` = 0 Dribbles | 2013-14 to 2025-26 |
+| `pre_all_star/`, `post_all_star/` | Team box, advanced, zones and tracking with `season_segment_nullable` | 2016-17, 2021-22, 2023-24, 2025-26 (split-half reliability) |
+| `team_scoring` | `LeagueDashTeamStats` Scoring | 2000-01 to 2025-26 |
+
+`SynergyPlayTypes` has no date or segment parameter, so play types cannot be split within a season.
 
 ## Request budget for a full season
 

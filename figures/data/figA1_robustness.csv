@@ -1,0 +1,14 @@
+specification,group,index_2021_24,loo_min,loo_max
+"S1 original, all features (2015-24)",main,85.80610252870558,83.77493099633074,88.72732590149094
+S2 original break-free (2015-24),main,88.66411423970173,86.33802048132861,91.2922542157977
+S3 original break-free (2015-26),main,88.09226320590982,85.75370609122497,90.79079015119616
+S4 revised (2013-24),main,81.91973698523226,80.27877882884142,83.65478235908857
+S5 revised break-free (2013-26),main,83.05827625663795,80.9467570291312,84.71547409550668
+Equal weight per feature,S4 variant,85.12876890204265,,
+Play mix as Hellinger distance,S4 variant,82.17545395915694,,
+Shot mix as Hellinger distance,S4 variant,80.65142897655217,,
+Relative gaps (Aitchison + logs),S4 variant,81.0657120140337,,
+Raw concentration (not vs minutes),S4 variant,83.26272571959166,,
++ FT rate and OREB%,S4 variant,82.96245858574584,,
+Scales from 2013-16,S4 variant,83.32026120420484,,
+Scales from 2021-24,S4 variant,80.21984175070692,,

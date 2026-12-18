@@ -40,6 +40,19 @@ DATASETS = {
     "player_possessions/": ("LeagueDashPtStats", {**TRACKING, "player_or_team": "Player", "pt_measure_type": "Possessions"}),
 }
 
+# Optional datasets, requested only when named with --dataset.
+SHOT_CLOCK = {"24_22": "24-22", "22_18": "22-18 Very Early", "18_15": "18-15 Early",
+              "15_7": "15-7 Average", "7_4": "7-4 Late", "4_0": "4-0 Very Late"}
+SPLIT = ["team_traditional", "team_advanced", "shot_locations", *[n for n in DATASETS if n.startswith("tracking_")]]
+EXTRA = {
+    **{f"ptshot_clock_{k}": ("LeagueDashTeamPtShot", {**TRACKING, "shot_clock_range_nullable": v}) for k, v in SHOT_CLOCK.items()},
+    "ptshot_dribbles_0": ("LeagueDashTeamPtShot", {**TRACKING, "dribble_range_nullable": "0 Dribbles"}),
+    # Pre / post All-Star splits of the same team datasets, for split-half reliability.
+    **{f"{half}_all_star/{name}": (DATASETS[name][0], {**DATASETS[name][1], "season_segment_nullable": seg})
+       for half, seg in [("pre", "Pre All-Star"), ("post", "Post All-Star")] for name in SPLIT},
+}
+ALL = {**DATASETS, **EXTRA}
+
 _last_request = 0.0
 
 
@@ -75,7 +88,7 @@ def fetch(endpoint: str, params: dict, path: Path, refresh: bool = False) -> dic
 
 
 def collect(season: str, name: str, refresh: bool = False) -> None:
-    endpoint, params = DATASETS[name]
+    endpoint, params = ALL[name]
     params = {**params, "season": season}
     if not name.endswith("/"):
         fetch(endpoint, params, RAW_DIR / season / f"{name}.json", refresh)
@@ -91,7 +104,7 @@ def collect(season: str, name: str, refresh: bool = False) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--season", nargs="+", required=True)
-    parser.add_argument("--dataset", nargs="+", choices=list(DATASETS), help="default: all")
+    parser.add_argument("--dataset", nargs="+", choices=list(ALL), help="default: all core datasets")
     parser.add_argument("--refresh", action="store_true", help="ignore cached files")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")

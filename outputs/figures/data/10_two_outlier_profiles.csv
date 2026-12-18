@@ -1,0 +1,35 @@
+team_season,feature,label,z,value,league_mean
+2018-19 HOU,three_point_rate,3PA rate,3.3209,0.5195,0.3588
+2018-19 HOU,restricted_area_rate,Restricted-area rate,-0.8569,0.3024,0.3298
+2018-19 HOU,midrange_rate,Midrange rate,-2.1123,0.0553,0.1517
+2018-19 HOU,corner_three_share,Corner share of 3PA,0.7378,0.2522,0.2280
+2018-19 HOU,catch_shoot_three_share,Catch-and-shoot share of 3PA,-3.6275,0.5311,0.7173
+2018-19 HOU,drives_per_100,Drives per 100,0.2401,44.9077,43.4975
+2018-19 HOU,hc_isolation,Isolation,4.5448,0.2718,0.0920
+2018-19 HOU,hc_pnr_ball_handler,P&R ball handler,-0.9905,0.1963,0.2366
+2018-19 HOU,hc_off_screen,Off-screen,-1.0864,0.0375,0.0678
+2018-19 HOU,hc_cut,Cut,-1.0216,0.0780,0.0961
+2018-19 HOU,hc_spot_up,Spot-up,-0.2363,0.2650,0.2713
+2018-19 HOU,passes_per_100,Passes per 100,-2.1411,248.1550,291.7886
+2018-19 HOU,avg_sec_per_touch,Seconds per touch,2.8111,3.4800,3.0027
+2018-19 HOU,pace,Pace,-1.0536,98.3900,100.6603
+2018-19 HOU,transition_frequency,Transition,-0.1094,0.1703,0.1740
+2018-19 HOU,fga_hhi_per_minutes,FGA concentration vs minutes,2.4120,1.3774,1.1812
+2018-19 HOU,three_pa_hhi_per_minutes,3PA concentration vs minutes,1.2799,1.5668,1.3356
+2015-16 GSW,three_point_rate,3PA rate,1.5734,0.3621,0.2845
+2015-16 GSW,restricted_area_rate,Restricted-area rate,0.0798,0.3266,0.3241
+2015-16 GSW,midrange_rate,Midrange rate,-1.2736,0.1875,0.2459
+2015-16 GSW,corner_three_share,Corner share of 3PA,-0.5572,0.2377,0.2622
+2015-16 GSW,catch_shoot_three_share,Catch-and-shoot share of 3PA,-0.8442,0.7232,0.7651
+2015-16 GSW,drives_per_100,Drives per 100,-1.9690,26.0147,38.7954
+2015-16 GSW,hc_isolation,Isolation,-0.3031,0.0899,0.0962
+2015-16 GSW,hc_pnr_ball_handler,P&R ball handler,-1.8581,0.1507,0.2210
+2015-16 GSW,hc_off_screen,Off-screen,3.7574,0.1684,0.0731
+2015-16 GSW,hc_cut,Cut,2.6535,0.1540,0.1035
+2015-16 GSW,hc_spot_up,Spot-up,-0.7861,0.2371,0.2573
+2015-16 GSW,passes_per_100,Passes per 100,0.3612,319.4990,310.3333
+2015-16 GSW,avg_sec_per_touch,Seconds per touch,-2.1936,2.6000,2.9913
+2015-16 GSW,pace,Pace,1.7210,100.2400,96.5407
+2015-16 GSW,transition_frequency,Transition,1.5844,0.2004,0.1548
+2015-16 GSW,fga_hhi_per_minutes,FGA concentration vs minutes,2.1777,1.3061,1.1536
+2015-16 GSW,three_pa_hhi_per_minutes,3PA concentration vs minutes,2.6028,2.1596,1.5089

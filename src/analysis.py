@@ -20,10 +20,15 @@ CORE = {  # core features by layer (see docs/data_dictionary.md)
 }
 
 
-def load_features() -> pd.DataFrame:
-    """All built seasons stacked, one row per team-season."""
-    files = sorted(PROCESSED.glob("offensive_features_*.parquet"))
-    return pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+# The baseline study period. Seasons built outside it (e.g. 2013-14, 2014-15) are
+# only used where a notebook asks for them, so baseline results never change silently.
+BASELINE = [f"{y}-{str(y + 1)[-2:]}" for y in range(2015, 2026)]
+
+
+def load_features(seasons: list[str] | None = None) -> pd.DataFrame:
+    """Built seasons stacked, one row per team-season (default: the baseline period)."""
+    seasons = seasons or BASELINE
+    return pd.concat([pd.read_parquet(PROCESSED / f"offensive_features_{s}.parquet") for s in seasons], ignore_index=True)
 
 
 def spread(df: pd.DataFrame, features: list[str]) -> pd.DataFrame:

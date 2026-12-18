@@ -1,0 +1,16 @@
+comparison,dimension,distance
+WAS,Shot selection,0.34116278415514795
+SAS,Shot selection,0.34203346751396796
+median pair,Shot selection,0.9127433082069866
+WAS,Shot creation,0.5973051566469213
+SAS,Shot creation,1.0966219777770618
+median pair,Shot creation,1.191410665894796
+WAS,Tempo,0.3168934286333904
+SAS,Tempo,0.37545944285618826
+median pair,Tempo,0.9179469108472261
+WAS,Responsibility,1.3714351506813447
+SAS,Responsibility,1.0345023222756506
+median pair,Responsibility,0.9803723284357323
+WAS,composite,0.6566991300292011
+SAS,composite,0.7121543026057171
+median pair,composite,1.024587128504444

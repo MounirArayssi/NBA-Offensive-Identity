@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.similarity import diversity, franchise_change, jackknife_se, pair_distances
+from src.similarity import diversity, franchise_change, jackknife_se, pair_distances, uniqueness
 
 LAYERS = {"Where": ["x", "y"], "How": ["z"], "Who": ["w"]}
 
@@ -55,3 +55,12 @@ def test_franchise_change_is_zero_when_a_team_repeats_its_style(teams):
     repeat.loc[repeat.season == "s2", ["x", "y", "z", "w"]] = teams.loc[teams.season == "s1", ["x", "y", "z", "w"]].values
     change = franchise_change(repeat, LAYERS)
     assert len(change) == 6 and np.allclose(change.composite, 0)
+
+
+def test_uniqueness_with_one_twin(teams):
+    twin = teams.copy()
+    s1 = twin.season == "s1"
+    twin.loc[s1, ["x", "y", "z", "w"]] = 0.0
+    twin.loc[twin.index[[0, 1]], ["x", "y", "z", "w"]] = 50.0  # two far-out teams that copy each other
+    u = uniqueness(twin, LAYERS, k=1).set_index(["season", "team"]).composite
+    assert u[("s1", "T0")] == 0 and u[("s1", "T1")] == 0
