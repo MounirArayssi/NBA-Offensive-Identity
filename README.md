@@ -6,7 +6,7 @@
 
 ## Article
 
-📖 **[Read the article](ADD-ARTICLE-LINK-HERE)**
+📖 **[Read the article](https://mounirarayssi.substack.com/p/are-nba-teams-becoming-more-alike)**
 
 ## Background
 
