@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from src import similarity
-from src.framework import as_index, diversity, pair_table
+from src.framework import as_index, cross_pairs, diversity, pair_table
 
 LAYERS = {"Where": ["x", "y"], "How": ["z"], "Who": ["w"]}
 
@@ -54,3 +54,20 @@ def test_items_weighted_equally_within_a_layer(teams):
 def test_index_base_is_100(teams):
     idx = as_index(diversity(pair_table(teams, LAYERS)), ["s1", "s2"])
     assert np.allclose(idx.loc[["s1", "s2"]].mean(), 100)
+
+
+def test_cross_pairs_match_within_season_pairs_and_skip_same_franchise(teams):
+    teams = teams.assign(team_id=teams.team_abbreviation)
+    cross = cross_pairs(teams, LAYERS)
+    assert len(cross) == 18 * 17 // 2 - 6 * 3          # same team in another season is excluded
+    same = cross[cross.season_a == cross.season_b].reset_index(drop=True)
+    assert np.allclose(same.composite, pair_table(teams, LAYERS).composite)
+
+
+def test_relative_pairs_ignore_a_league_wide_shift(teams):
+    teams = teams.assign(team_id=teams.team_abbreviation)
+    moved = teams.copy()
+    moved.loc[moved.season == "s3", ["x", "y", "z", "w"]] += 0.2   # whole league moves in s3
+    a, b = cross_pairs(teams, LAYERS, relative=True), cross_pairs(moved, LAYERS, relative=True)
+    assert np.allclose(a.composite, b.composite)
+    assert not np.allclose(cross_pairs(teams, LAYERS).composite, cross_pairs(moved, LAYERS).composite)

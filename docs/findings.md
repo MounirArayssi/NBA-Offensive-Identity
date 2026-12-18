@@ -242,7 +242,37 @@ Distance from the league-average profile to a fixed past team:
   - *2025-26 Miami:* the offense behind the latest rebound. Almost no pick-and-roll or handoffs, spot-ups +3.6 SD, many drives, high pace. Only close relative in 2013-26: 2024-25 Memphis.
   - *2020-21 Washington:* fast, few threes, many paint and midrange shots, highly concentrated (Westbrook, Beal); a below-average offense.
 
-### 6.6 Earlier findings: what held and what changed
+### 6.6 Closest pairs of team-seasons, 2013-26
+
+`src/pairs.py`, exported by `src/viz/data.py` (`16_*.csv`). All 390 team-seasons compared with each other, across seasons too, excluding pairs from the same franchise: 73,515 pairs. Revised break-free framework (S5), fixed scales. *Absolute* compares raw tendencies; *relative* compares each team's gap from its own season's league average. Results are joined after the distances.
+
+| Scale | Closest pairs (distance) | Typical pair |
+|---|---|---|
+| Absolute | DET / LAC 2022-23 (0.408); ATL 2013-14 / SAC 2016-17 (0.416); TOR 2020-21 / PHI 2024-25 (0.435); OKC 2019-20 / ATL 2020-21 (0.436); LAL 2020-21 / DET 2021-22 (0.447) | 1.48 |
+| Relative | PHX 2018-19 / DET 2023-24 (0.286); PHX 2018-19 / ORL 2025-26 (0.359); BOS 2021-22 / LAL 2024-25 (0.363); DET 2021-22 / NOP 2023-24 (0.364); NYK 2016-17 / PHX 2023-24 (0.372) | 1.21 |
+
+- **Closest from different seasons (absolute): 2013-14 Atlanta and 2016-17 Sacramento, 0.416.**
+  - Nearly identical raw profiles: three-point rate 31.6% vs 29.1%, midrange 22.2% vs 22.5%, catch-and-shoot share of threes 81% vs 80%, P&R ball handler 18.6% vs 18.0% of half-court possessions, cuts 11.7% vs 11.4%, pace 95.4 vs 95.4, both spreading shots widely. Main difference: Atlanta used the roll man more (11.3% vs 9.1%) and took more corner threes.
+  - **Not similar relative to their leagues (#9,144).** Atlanta was 1.3 SD above its league in three-point rate and 1.1 SD below in midrange; Sacramento was below its league in threes and at the league average in midrange. The same offense was ahead of the curve in 2013-14 and behind it in 2016-17.
+  - Results: Atlanta 38-44, ORtg −0.8 vs league (first season under Mike Budenholzer; Al Horford missed most of it, and the Hawks made the playoffs as an 8 seed). Sacramento 32-50, −1.6 (first season under Dave Joerger; DeMarcus Cousins traded in February).
+- **Closest relative pair: 2018-19 Phoenix and 2023-24 Detroit, 0.286,** clearly ahead of #2 (0.359). Both ran far more ball-handler pick-and-roll than their leagues (+1.4 and +1.9 SD), took fewer threes, fewer isolations and post-ups. Both were among the worst offenses and records of the period: Phoenix 19-63 (ORtg −4.4), Detroit 14-68 (−5.5). Absolute rank #90.
+- **Caveat: the closest pairs are mostly typical offenses.** 2018-19 Phoenix is the closest of all 390 team-seasons to its own league average (0.46; median 0.85), and both Detroits and the 2022-23 Clippers are in the closest 5%. Teams near the centre are near many others. The pairs above are still much closer than their distances to the centre imply if their deviations were unrelated (about 0.7 for Phoenix and Detroit), so they share direction, not just blandness. Atlanta 2013-14 is an ordinary distance from its league (57th percentile), so that pair is not a centre effect.
+- **Robustness** (rank among all pairs; S1 and S4 only to 2023-24, 52,635 pairs):
+
+| Specification | ATL 13-14 / SAC 16-17, absolute | DET / LAC 2022-23, absolute | PHX 18-19 / DET 23-24, relative |
+|---|---|---|---|
+| S5 main | 2 | 1 | 1 |
+| S5, Hellinger play mix | 1 | 2 | 1 |
+| S5, equal feature weights | 6 | 7 | 1 |
+| S5, scaled on 2015-18 | 1 | 2 | 1 |
+| Original break-free (S3) | 844 (top 1.1%) | 13 | 167 (top 0.2%) |
+| Original full (S1) | 79 | 74 | 44 |
+| Revised full (S4) | 7 | 362 | 1,670 (top 3%) |
+
+  Within the revised framework the leaders are stable. The original framework weights concentration and catch-and-shoot differently and demotes Atlanta / Sacramento; adding the ball-movement and drive features (S4) demotes Phoenix / Detroit. No pair is "the" closest across every framework.
+- **Recommended for the article:** Atlanta 2013-14 / Sacramento 2016-17 (chart 16). It is a genuine match rather than two average teams, robust within the final framework, and it illustrates the article's central distinction: the same offense can be early in one season and late in another, because the league moved around it.
+
+### 6.7 Earlier findings: what held and what changed
 
 | Earlier finding | Status |
 |---|---|

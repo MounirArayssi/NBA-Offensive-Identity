@@ -57,6 +57,13 @@ def export():
     g["sd_pp"], g["mean_pct"], g["relative_sd_pct"] = g.sd * 100, g["mean"] * 100, g.sd / g["mean"] * 100
     csv(g[["feature", "period", "mean_pct", "sd_pp", "relative_sd_pct"]], "04_shot_selection_spread")
 
+    # 04b court version: league share of all FGA by zone (corner / above-break as shares of FGA), same averaging
+    z = h.assign(corner_fga_rate=h.corner_three_fga / h.fga, above_break_fga_rate=h.above_break_three_fga / h.fga)
+    zones = [*SHOT[1:], "corner_fga_rate", "above_break_fga_rate"]
+    z["period"] = z.season.map({s: e for e, ss in eras.items() for s in ss})
+    zc = (z.groupby(["period", "season"])[zones].mean().groupby("period").mean() * 100).loc[["2000–15", "2020–26"]]
+    csv(zc.T.rename_axis("zone").reset_index(), "04b_shot_zones_court")
+
     # 05-06 tracking-era layers (S4 to 2023-24; S5 break-free to 2025-26)
     pre = p[p.season < "2024-25"]
     s4 = diversity(pair_table(pre, REVISED))
@@ -140,6 +147,28 @@ def export():
                       "distinctiveness_2021_23": tt[["2021-22", "2022-23"]].mean(axis=1).reindex(eff.index).values,
                       "distinctiveness_2025_26": tt["2025-26"].reindex(eff.index).values})
         .sort_values("diversity_added_2025_26", ascending=False), "15_rebound_teams")
+    export_pairs(p)
+
+
+def export_pairs(p: pd.DataFrame, a=("2013-14", "ATL"), b=("2016-17", "SAC")):
+    """16: closest team-season pairs (src.pairs), robustness of the leading pairs, and the chosen pair's profile.
+    Results (ORtg, W%) are joined after the distances, as everywhere else."""
+    from src.pairs import closest, distance_to_league, profile, robustness
+
+    top = closest(p)
+    typical = distance_to_league(p)
+    for side in ("a", "b"):
+        top[f"to_league_{side}"] = [typical[(s, t)] for s, t in zip(top[f"season_{side}"], top[f"team_{side}"])]
+    csv(top, "16_closest_pairs")
+    leaders = [("2022-23", "DET", "2022-23", "LAC"), (*a, *b), ("2018-19", "PHX", "2023-24", "DET")]
+    csv(robustness(p, leaders), "16_pair_robustness")
+    perf = pd.concat([pd.read_parquet(PROCESSED / f"team_performance_{s}.parquet") for s in sorted(p.season.unique())])
+    perf = perf.merge(p[["season", "team_id", "team_abbreviation", "gp"]], on=["season", "team_id"])
+    perf["rel_ortg"] = perf.off_rating - perf.groupby("season").off_rating.transform("mean")
+    pick = perf.set_index(["season", "team_abbreviation"]).loc[[a, b, *[(x[0], x[1]) for x in leaders] , *[(x[2], x[3]) for x in leaders]]]
+    csv(pick[~pick.index.duplicated()].reset_index()[["season", "team_abbreviation", "gp", "w_pct", "off_rating", "rel_ortg"]],
+        "16_pair_results")
+    csv(profile(p, a, b), "16_pair_profile")
 
 
 if __name__ == "__main__":

@@ -169,8 +169,9 @@ def footer(fig, note="", src=NBA):
     m, w = fig.margin, fig.W
     y = 0.2
     if w < 5:
-        text(fig, m, y, src, NOTE_PT, TEXT, INK3, va="bottom")
-        y += NOTE_PT * 1.5 / 72
+        if src:
+            text(fig, m, y, src, NOTE_PT, TEXT, INK3, va="bottom")
+            y += NOTE_PT * 1.5 / 72
         text(fig, m, y, f"Chart: {AUTHOR}", NOTE_PT, TEXT_SEMI, INK2, va="bottom")
     else:
         text(fig, m, y, f"Chart: {AUTHOR}", NOTE_PT, TEXT_SEMI, INK2, va="bottom")
@@ -242,8 +243,8 @@ def save(fig, stem):
     (DRAFTS / stem).parent.mkdir(parents=True, exist_ok=True)
     issues = check(fig)
     fig.savefig(DRAFTS / f"{stem}.png", dpi=300, facecolor=BG)
-    with plt.rc_context({"svg.fonttype": "path"}):
-        fig.savefig(DRAFTS / f"{stem}.svg", facecolor=BG)
+    with plt.rc_context({"svg.fonttype": "path", "svg.hashsalt": stem}):
+        fig.savefig(DRAFTS / f"{stem}.svg", facecolor=BG, metadata={"Date": None})
     plt.close(fig)
     return issues
 

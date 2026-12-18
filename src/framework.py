@@ -81,3 +81,32 @@ def as_index(values: pd.DataFrame | pd.Series, base: list[str]) -> pd.DataFrame 
     """Rescale so the mean over the `base` seasons is 100: lets specifications with
     different features be compared on the same footing."""
     return 100 * values / values.loc[base].mean()
+
+
+def cross_pairs(df: pd.DataFrame, spec: dict, relative: bool = False, ref_seasons: list[str] | None = None) -> pd.DataFrame:
+    """Every pair of team-seasons, across seasons too, excluding pairs from the same franchise.
+
+    Items use the same transforms and fixed constants as `pair_table`, so a within-season pair
+    gets the same distance here. relative=True subtracts each season's league mean first:
+    teams are then compared by how they differed from their own league, not in absolute terms.
+    """
+    df = df.reset_index(drop=True)
+    ref = df.season.isin(ref_seasons) if ref_seasons else pd.Series(True, index=df.index)
+    groups = df.groupby("season").groups
+    i, j = np.triu_indices(len(df), 1)
+    keep = df.team_id.values[i] != df.team_id.values[j]
+    i, j = i[keep], j[keep]
+    layers = {}
+    for layer, label, kind, cols in _items(spec):
+        z = _transform(df, kind, cols, ref)
+        constant = np.sqrt(np.mean([np.mean(pdist(z.loc[idx]) ** 2) for s, idx in groups.items() if ref.loc[idx].all()]) / 2)
+        if relative:
+            z = z - z.groupby(df.season).transform("mean")
+        d = np.sqrt(((z.values[i] - z.values[j]) ** 2).sum(axis=1)) / constant
+        layers.setdefault(layer, []).append(d)
+    out = pd.DataFrame({"season_a": df.season.values[i], "team_a": df.team_abbreviation.values[i],
+                        "season_b": df.season.values[j], "team_b": df.team_abbreviation.values[j]})
+    for layer, items in layers.items():
+        out[layer] = np.sqrt(np.mean(np.square(items), axis=0))
+    out["composite"] = out[list(layers)].mean(axis=1)
+    return out

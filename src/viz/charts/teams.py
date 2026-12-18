@@ -237,3 +237,46 @@ def c12(w=W):
     note = ("Same-season comparisons only. Open rings chosen by rule: most unique yet near the league, and most "
             "distinctive yet with close matches.")
     return compact(draw, note, NBA_SYNERGY, w)
+
+
+def c11b(w=W):
+    """League-average profile's distance from two fixed reference offenses (same data as the top of 11)."""
+    d = read("11_league_distance_to_outliers")
+    d["x"] = d.season.map(year)
+    narrow = w < 5
+    teams = [("2015-16 GSW", "Golden State", "Warriors' season", BLUE, 2015), ("2018-19 HOU", "Houston", "Rockets' season", BURGUNDY, 2018)]
+
+    def draw(fig):
+        m = fig.margin
+        y = header(fig, "The League Drifted From the Warriors, Not the Rockets",
+                   "Distance from the average NBA offense each season to two fixed offenses: "
+                   "2015–16 Golden State and 2018–19 Houston.")
+        y -= 0.2
+        text(fig, m, y, "Style distance (lower = league closer to that team)", NOTE_PT + 0.5, TEXT, INK3, va="top")
+        y -= 0.3
+        lab = 1.0 if narrow else 1.35
+        ph = 2.3 if narrow else 2.6
+        left = m + 0.32
+        ax = axes(fig, left, y - ph, fig.W - left - m - lab, ph)
+        ax.set(xlim=(2014.6, 2025.4), ylim=(1.7, 2.95))
+        ax.set_yticks([2.0, 2.4, 2.8], ["2.0", "2.4", "2.8"])
+        season_ticks(ax, [2015, 2017, 2019, 2021, 2023, 2025], short=True)
+        ticks(ax)
+        for key, name, ref_label, c, t0 in teams:
+            g = d[d.target == key]
+            v0, v1 = g[g.x == t0].distance.iloc[0], g.distance.iloc[-1]
+            ax.plot(g.x, g.distance, color=c, lw=2.2, zorder=3, solid_capstyle="round")
+            ax.plot(t0, v0, "o", ms=9, mfc=BG, mec=c, mew=2, zorder=4)
+            ax.plot(2025, v1, "o", ms=5.5, color=c, mec=BG, mew=1, zorder=4)
+            hou = key.endswith("HOU")
+            ax.annotate(f"{ref_label}\n(fixed reference)", (t0, v0), xytext=(10, -34) if hou else (-6, 12),
+                        textcoords="offset points", ha="left", va="top" if hou else "bottom",
+                        size=NOTE_PT, color=INK2, fontproperties=TEXT, linespacing=1.15,
+                        arrowprops=dict(arrowstyle="-", color=INK3, lw=0.7, shrinkA=0, shrinkB=6) if hou else None)
+            ax.text(2025.55, v1, f"{name} {season(key[:7])}\nfrom {v0:.2f} to {v1:.2f}", va="center", ha="left",
+                    size=SMALL_PT if not narrow else NOTE_PT, color=INK, fontproperties=TEXT_SEMI, linespacing=1.25)
+        return y - ph - 0.3
+
+    note = ("League average = mean team profile each season, on fixed scales. Original framework without the tracking "
+            "stats affected in 2024–25.")
+    return compact(draw, note, NBA_SYNERGY, w, gap=0.12)

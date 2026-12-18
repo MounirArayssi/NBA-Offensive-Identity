@@ -11,7 +11,7 @@ preview gallery with each chart's takeaway, placement and overlap notes.
 import argparse
 
 from src.viz import style as S
-from src.viz.charts import dimensions as D, history as H, results as R, teams as T
+from src.viz.charts import court as C, diagram as G, dimensions as D, history as H, results as R, teams as T
 
 # stem, function, mobile layout?, section, takeaway, placement, overlaps, main or appendix
 CHARTS = [
@@ -27,6 +27,9 @@ CHARTS = [
     ("04_shot_selection_spread", H.c04, False, "Historical evolution",
      "Corner share converged on every scale; midrange gaps shrank only in points because midrange shrank.",
      "Shot-selection section, after 03.", "03.", "main or appendix"),
+    ("04b_shot_selection_court", C.c04b, True, "Historical evolution",
+     "Same finding as 04 on a half-court: midrange fell from 33% to 11% of shots and threes doubled, but only corner share converged.",
+     "Alternative to 04 (use one, not both).", "04 (same data), 01.", "main (alternative to 04)"),
     ("05_decline_by_dimension", D.c05, True, "Dimensions of offensive identity",
      "Ball movement and tempo converged most (−25%, −22%); half-court shot creation least (−7%).",
      "Core finding: which dimensions converged.", "06 (same numbers over time).", "main"),
@@ -48,6 +51,9 @@ CHARTS = [
     ("11_league_vs_outliers", T.c11, False, "Distinctive and unique offenses",
      "The league passed Golden State's three-point rate but moved away from its identity; it moved toward Houston's shot mix, not its isolation.",
      "Directly after 10.", "10.", "main"),
+    ("11b_league_distance_to_outliers", T.c11b, True, "Distinctive and unique offenses",
+     "Against fixed references, the average offense moved from 1.94 to 2.82 away from 2015–16 Golden State; its distance from 2018–19 Houston has stayed at 2.10–2.31 since.",
+     "Directly after 10; a simpler alternative to the top half of 11.", "11 (same data).", "main (alternative to 11)"),
     ("12_distinctive_vs_unique", T.c12, False, "Distinctive and unique offenses",
      "The two measures mostly agree; a few teams have no close match without being far from the league.",
      "Definitions box or appendix.", "09, 13.", "appendix"),
@@ -60,6 +66,12 @@ CHARTS = [
     ("15_rebound", R.c15, False, "Recent developments",
      "Diversity partly returned in 2024–26, in tempo and shot creation; responsibility kept converging; Miami adds the most.",
      "Closing section: is diversity coming back?", "06, 09.", "main"),
+    ("16_closest_pair", R.c16, True, "Distinctive and unique offenses",
+     "2013–14 Atlanta and 2016–17 Sacramento are the closest pair from different seasons (0.42, 2nd of 73,515); relative to their own leagues they are far apart, because the league moved between them.",
+     "Short subsection on 'offensive twins', after 11/11b.", "14 (similar style, different results).", "main"),
+    ("17_measuring_offensive_identity", G.c17, True, "Methodology",
+     "Where / How / Who became shot selection, shot creation + tempo, ball movement + responsibility after feature validation; similarity is computed on style, results are judged afterwards.",
+     "Method box near the top of the article, or the start of the appendix.", "08 (robustness).", "main or appendix"),
 ]
 
 
@@ -101,7 +113,7 @@ def gallery():
              "| # | Chart | Takeaway | Where | Overlaps | Use |", "|---|---|---|---|---|---|"]
     for stem, _, mobile, section, take, where, overlap, use in CHARTS:
         mob = f" ([mobile](drafts/{stem}_mobile.png))" if mobile else ""
-        lines.append(f"| {stem[:2]} | [{stem[3:].replace('_', ' ')}](drafts/{stem}.png){mob} | {take} | {where} | {overlap} | {use} |")
+        lines.append(f"| {stem.split('_')[0]} | [{stem.split('_', 1)[1].replace('_', ' ')}](drafts/{stem}.png){mob} | {take} | {where} | {overlap} | {use} |")
     lines += ["", "## Previews", ""]
     section = None
     for stem, _, _, sec, take, *_ in CHARTS:

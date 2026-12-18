@@ -1,0 +1,43 @@
+scale,spec,pair,rank,of,distance
+absolute,S5 main,DET 2022-23 / LAC 2022-23,1,73515,0.4080
+absolute,S5 main,ATL 2013-14 / SAC 2016-17,2,73515,0.4159
+absolute,S5 main,PHX 2018-19 / DET 2023-24,90,73515,0.5520
+absolute,"S5, Hellinger play mix",DET 2022-23 / LAC 2022-23,2,73515,0.4092
+absolute,"S5, Hellinger play mix",ATL 2013-14 / SAC 2016-17,1,73515,0.4037
+absolute,"S5, Hellinger play mix",PHX 2018-19 / DET 2023-24,94,73515,0.5523
+absolute,"S5, equal feature weights",DET 2022-23 / LAC 2022-23,7,73515,0.5484
+absolute,"S5, equal feature weights",ATL 2013-14 / SAC 2016-17,6,73515,0.5481
+absolute,"S5, equal feature weights",PHX 2018-19 / DET 2023-24,996,73515,0.8430
+absolute,"S5, scaled on 2015-18",DET 2022-23 / LAC 2022-23,2,73515,0.4115
+absolute,"S5, scaled on 2015-18",ATL 2013-14 / SAC 2016-17,1,73515,0.3852
+absolute,"S5, scaled on 2015-18",PHX 2018-19 / DET 2023-24,168,73515,0.5597
+absolute,Original break-free (S3),DET 2022-23 / LAC 2022-23,13,73515,0.4337
+absolute,Original break-free (S3),ATL 2013-14 / SAC 2016-17,844,73515,0.6963
+absolute,Original break-free (S3),PHX 2018-19 / DET 2023-24,5996,73515,0.9362
+absolute,"Original full (S1), to 2023-24",DET 2022-23 / LAC 2022-23,74,52635,0.6246
+absolute,"Original full (S1), to 2023-24",ATL 2013-14 / SAC 2016-17,79,52635,0.6261
+absolute,"Original full (S1), to 2023-24",PHX 2018-19 / DET 2023-24,6496,52635,1.0639
+absolute,"Revised full (S4), to 2023-24",DET 2022-23 / LAC 2022-23,362,52635,0.6706
+absolute,"Revised full (S4), to 2023-24",ATL 2013-14 / SAC 2016-17,7,52635,0.4428
+absolute,"Revised full (S4), to 2023-24",PHX 2018-19 / DET 2023-24,8632,52635,1.0600
+relative,S5 main,DET 2022-23 / LAC 2022-23,12,73515,0.4080
+relative,S5 main,ATL 2013-14 / SAC 2016-17,9144,73515,0.8702
+relative,S5 main,PHX 2018-19 / DET 2023-24,1,73515,0.2859
+relative,"S5, Hellinger play mix",DET 2022-23 / LAC 2022-23,15,73515,0.4092
+relative,"S5, Hellinger play mix",ATL 2013-14 / SAC 2016-17,9500,73515,0.8783
+relative,"S5, Hellinger play mix",PHX 2018-19 / DET 2023-24,1,73515,0.2929
+relative,"S5, equal feature weights",DET 2022-23 / LAC 2022-23,33,73515,0.5484
+relative,"S5, equal feature weights",ATL 2013-14 / SAC 2016-17,10680,73515,1.0136
+relative,"S5, equal feature weights",PHX 2018-19 / DET 2023-24,1,73515,0.3072
+relative,"S5, scaled on 2015-18",DET 2022-23 / LAC 2022-23,21,73515,0.4115
+relative,"S5, scaled on 2015-18",ATL 2013-14 / SAC 2016-17,6906,73515,0.7902
+relative,"S5, scaled on 2015-18",PHX 2018-19 / DET 2023-24,1,73515,0.2750
+relative,Original break-free (S3),DET 2022-23 / LAC 2022-23,34,73515,0.4337
+relative,Original break-free (S3),ATL 2013-14 / SAC 2016-17,16305,73515,0.9773
+relative,Original break-free (S3),PHX 2018-19 / DET 2023-24,167,73515,0.5129
+relative,"Original full (S1), to 2023-24",DET 2022-23 / LAC 2022-23,278,52635,0.6246
+relative,"Original full (S1), to 2023-24",ATL 2013-14 / SAC 2016-17,10056,52635,1.0023
+relative,"Original full (S1), to 2023-24",PHX 2018-19 / DET 2023-24,44,52635,0.5288
+relative,"Revised full (S4), to 2023-24",DET 2022-23 / LAC 2022-23,1055,52635,0.6706
+relative,"Revised full (S4), to 2023-24",ATL 2013-14 / SAC 2016-17,5524,52635,0.8462
+relative,"Revised full (S4), to 2023-24",PHX 2018-19 / DET 2023-24,1670,52635,0.7101
